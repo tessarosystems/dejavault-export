@@ -1,0 +1,3477 @@
+{
+ "counts": {
+  "sections": 253,
+  "withSecrets": 37
+ },
+ "format": 1,
+ "sections": [
+  {
+   "items": [],
+   "operationId": "getDevice",
+   "paginated": false,
+   "path": "/devices/{serial}",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceApplianceRadioSettings",
+   "paginated": false,
+   "path": "/devices/{serial}/appliance/radio/settings",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceApplianceUplinksSettings",
+   "paginated": false,
+   "path": "/devices/{serial}/appliance/uplinks/settings",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "device",
+   "secretPaths": [
+    "interfaces.wan1.pppoe.authentication.password",
+    "interfaces.wan1.transition.authentication.password",
+    "interfaces.wan2.pppoe.authentication.password",
+    "interfaces.wan2.transition.authentication.password"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceCameraCustomAnalytics",
+   "paginated": false,
+   "path": "/devices/{serial}/camera/customAnalytics",
+   "perPageMax": null,
+   "productTypes": [
+    "camera"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceCameraQualityAndRetention",
+   "paginated": false,
+   "path": "/devices/{serial}/camera/qualityAndRetention",
+   "perPageMax": null,
+   "productTypes": [
+    "camera"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceCameraSense",
+   "paginated": false,
+   "path": "/devices/{serial}/camera/sense",
+   "perPageMax": null,
+   "productTypes": [
+    "camera"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceCameraVideoSettings",
+   "paginated": false,
+   "path": "/devices/{serial}/camera/video/settings",
+   "perPageMax": null,
+   "productTypes": [
+    "camera"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceCameraWirelessProfiles",
+   "paginated": false,
+   "path": "/devices/{serial}/camera/wirelessProfiles",
+   "perPageMax": null,
+   "productTypes": [
+    "camera"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceCellularGatewayLan",
+   "paginated": false,
+   "path": "/devices/{serial}/cellularGateway/lan",
+   "perPageMax": null,
+   "productTypes": [
+    "cellularGateway"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceCellularGatewayPortForwardingRules",
+   "paginated": false,
+   "path": "/devices/{serial}/cellularGateway/portForwardingRules",
+   "perPageMax": null,
+   "productTypes": [
+    "cellularGateway"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceCellularSims",
+   "paginated": false,
+   "path": "/devices/{serial}/cellular/sims",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "device",
+   "secretPaths": [
+    "sims[].apns[].authentication.password"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceManagementInterface",
+   "paginated": false,
+   "path": "/devices/{serial}/managementInterface",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceSensorRelationships",
+   "paginated": false,
+   "path": "/devices/{serial}/sensor/relationships",
+   "perPageMax": null,
+   "productTypes": [
+    "sensor"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getDeviceSwitchPorts",
+   "items": [
+    {
+     "field": "portId",
+     "list": "/devices/{serial}/switch/ports",
+     "paginated": false,
+     "param": "portId"
+    }
+   ],
+   "operationId": "getDeviceSwitchPort",
+   "paginated": false,
+   "path": "/devices/{serial}/switch/ports/{portId}",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceSwitchPorts",
+   "paginated": false,
+   "path": "/devices/{serial}/switch/ports",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getDeviceSwitchRoutingInterfaces",
+   "items": [
+    {
+     "field": "interfaceId",
+     "list": "/devices/{serial}/switch/routing/interfaces",
+     "paginated": false,
+     "param": "interfaceId"
+    }
+   ],
+   "operationId": "getDeviceSwitchRoutingInterface",
+   "paginated": false,
+   "path": "/devices/{serial}/switch/routing/interfaces/{interfaceId}",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [
+    {
+     "field": "interfaceId",
+     "list": "/devices/{serial}/switch/routing/interfaces",
+     "paginated": false,
+     "param": "interfaceId"
+    }
+   ],
+   "operationId": "getDeviceSwitchRoutingInterfaceDhcp",
+   "paginated": false,
+   "path": "/devices/{serial}/switch/routing/interfaces/{interfaceId}/dhcp",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceSwitchRoutingInterfaces",
+   "paginated": false,
+   "path": "/devices/{serial}/switch/routing/interfaces",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getDeviceSwitchRoutingStaticRoutes",
+   "items": [
+    {
+     "field": "staticRouteId",
+     "list": "/devices/{serial}/switch/routing/staticRoutes",
+     "paginated": false,
+     "param": "staticRouteId"
+    }
+   ],
+   "operationId": "getDeviceSwitchRoutingStaticRoute",
+   "paginated": false,
+   "path": "/devices/{serial}/switch/routing/staticRoutes/{staticRouteId}",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceSwitchRoutingStaticRoutes",
+   "paginated": false,
+   "path": "/devices/{serial}/switch/routing/staticRoutes",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceSwitchWarmSpare",
+   "paginated": false,
+   "path": "/devices/{serial}/switch/warmSpare",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceWirelessBluetoothSettings",
+   "paginated": false,
+   "path": "/devices/{serial}/wireless/bluetooth/settings",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceWirelessElectronicShelfLabel",
+   "paginated": false,
+   "path": "/devices/{serial}/wireless/electronicShelfLabel",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceWirelessRadioOverrides",
+   "paginated": false,
+   "path": "/devices/{serial}/wireless/radio/overrides",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getDeviceWirelessRadioSettings",
+   "paginated": false,
+   "path": "/devices/{serial}/wireless/radio/settings",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "device",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetwork",
+   "paginated": false,
+   "path": "/networks/{networkId}",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkAlertsSettings",
+   "paginated": false,
+   "path": "/networks/{networkId}/alerts/settings",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": [
+    "alerts[].alertDestinations.httpServerIds[]",
+    "defaultDestinations.httpServerIds[]"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceConnectivityMonitoringDestinations",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/connectivityMonitoringDestinations",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceContentFiltering",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/contentFiltering",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceFirewallCellularFirewallRules",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/firewall/cellularFirewallRules",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkApplianceFirewallFirewalledServices",
+   "items": [
+    {
+     "field": "service",
+     "list": "/networks/{networkId}/appliance/firewall/firewalledServices",
+     "paginated": false,
+     "param": "service"
+    }
+   ],
+   "operationId": "getNetworkApplianceFirewallFirewalledService",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/firewall/firewalledServices/{service}",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceFirewallFirewalledServices",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/firewall/firewalledServices",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceFirewallInboundCellularFirewallRules",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/firewall/inboundCellularFirewallRules",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceFirewallInboundFirewallRules",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/firewall/inboundFirewallRules",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceFirewallL3FirewallRules",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/firewall/l3FirewallRules",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceFirewallL7FirewallRules",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/firewall/l7FirewallRules",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceFirewallOneToManyNatRules",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/firewall/oneToManyNatRules",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceFirewallOneToOneNatRules",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/firewall/oneToOneNatRules",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceFirewallPortForwardingRules",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/firewall/portForwardingRules",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceFirewallSettings",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/firewall/settings",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkAppliancePorts",
+   "items": [
+    {
+     "field": null,
+     "list": "/networks/{networkId}/appliance/ports",
+     "paginated": false,
+     "param": "portId"
+    }
+   ],
+   "operationId": "getNetworkAppliancePort",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/ports/{portId}",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkAppliancePorts",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/ports",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkAppliancePrefixesDelegatedStatics",
+   "items": [
+    {
+     "field": "staticDelegatedPrefixId",
+     "list": "/networks/{networkId}/appliance/prefixes/delegated/statics",
+     "paginated": false,
+     "param": "staticDelegatedPrefixId"
+    }
+   ],
+   "operationId": "getNetworkAppliancePrefixesDelegatedStatic",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/prefixes/delegated/statics/{staticDelegatedPrefixId}",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkAppliancePrefixesDelegatedStatics",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/prefixes/delegated/statics",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkApplianceRfProfiles",
+   "items": [
+    {
+     "field": null,
+     "list": "/networks/{networkId}/appliance/rfProfiles",
+     "paginated": false,
+     "param": "rfProfileId"
+    }
+   ],
+   "operationId": "getNetworkApplianceRfProfile",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/rfProfiles/{rfProfileId}",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceRfProfiles",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/rfProfiles",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceSecurityIntrusion",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/security/intrusion",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceSecurityMalware",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/security/malware",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceSettings",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/settings",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceSingleLan",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/singleLan",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkApplianceSsids",
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/appliance/ssids",
+     "paginated": false,
+     "param": "number"
+    }
+   ],
+   "operationId": "getNetworkApplianceSsid",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/ssids/{number}",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "psk",
+    "radiusServers[].secret"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceSsids",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/ssids",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "psk",
+    "radiusServers[].secret"
+   ]
+  },
+  {
+   "coveredBy": "getNetworkApplianceStaticRoutes",
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/appliance/staticRoutes",
+     "paginated": false,
+     "param": "staticRouteId"
+    }
+   ],
+   "operationId": "getNetworkApplianceStaticRoute",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/staticRoutes/{staticRouteId}",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceStaticRoutes",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/staticRoutes",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceTrafficShaping",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/trafficShaping",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkApplianceTrafficShapingCustomPerformanceClasses",
+   "items": [
+    {
+     "field": "customPerformanceClassId",
+     "list": "/networks/{networkId}/appliance/trafficShaping/customPerformanceClasses",
+     "paginated": false,
+     "param": "customPerformanceClassId"
+    }
+   ],
+   "operationId": "getNetworkApplianceTrafficShapingCustomPerformanceClass",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/trafficShaping/customPerformanceClasses/{customPerformanceClassId}",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceTrafficShapingCustomPerformanceClasses",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/trafficShaping/customPerformanceClasses",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceTrafficShapingRules",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/trafficShaping/rules",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceTrafficShapingUplinkBandwidth",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/trafficShaping/uplinkBandwidth",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceTrafficShapingUplinkSelection",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/trafficShaping/uplinkSelection",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkApplianceVlans",
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/appliance/vlans",
+     "paginated": false,
+     "param": "vlanId"
+    }
+   ],
+   "operationId": "getNetworkApplianceVlan",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/vlans/{vlanId}",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceVlans",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/vlans",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceVlansSettings",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/vlans/settings",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceVpnBgp",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/vpn/bgp",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "neighbors[].authentication.password"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceVpnSiteToSiteVpn",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/vpn/siteToSiteVpn",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkApplianceWarmSpare",
+   "paginated": false,
+   "path": "/networks/{networkId}/appliance/warmSpare",
+   "perPageMax": null,
+   "productTypes": [
+    "appliance"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkCameraQualityRetentionProfiles",
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/camera/qualityRetentionProfiles",
+     "paginated": false,
+     "param": "qualityRetentionProfileId"
+    }
+   ],
+   "operationId": "getNetworkCameraQualityRetentionProfile",
+   "paginated": false,
+   "path": "/networks/{networkId}/camera/qualityRetentionProfiles/{qualityRetentionProfileId}",
+   "perPageMax": null,
+   "productTypes": [
+    "camera"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkCameraQualityRetentionProfiles",
+   "paginated": false,
+   "path": "/networks/{networkId}/camera/qualityRetentionProfiles",
+   "perPageMax": null,
+   "productTypes": [
+    "camera"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkCameraWirelessProfiles",
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/camera/wirelessProfiles",
+     "paginated": false,
+     "param": "wirelessProfileId"
+    }
+   ],
+   "operationId": "getNetworkCameraWirelessProfile",
+   "paginated": false,
+   "path": "/networks/{networkId}/camera/wirelessProfiles/{wirelessProfileId}",
+   "perPageMax": null,
+   "productTypes": [
+    "camera"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "identity.password",
+    "ssid.psk"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkCameraWirelessProfiles",
+   "paginated": false,
+   "path": "/networks/{networkId}/camera/wirelessProfiles",
+   "perPageMax": null,
+   "productTypes": [
+    "camera"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "identity.password",
+    "ssid.psk"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkCellularGatewayConnectivityMonitoringDestinations",
+   "paginated": false,
+   "path": "/networks/{networkId}/cellularGateway/connectivityMonitoringDestinations",
+   "perPageMax": null,
+   "productTypes": [
+    "cellularGateway"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkCellularGatewayDhcp",
+   "paginated": false,
+   "path": "/networks/{networkId}/cellularGateway/dhcp",
+   "perPageMax": null,
+   "productTypes": [
+    "cellularGateway"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkCellularGatewaySubnetPool",
+   "paginated": false,
+   "path": "/networks/{networkId}/cellularGateway/subnetPool",
+   "perPageMax": null,
+   "productTypes": [
+    "cellularGateway"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkCellularGatewayUplink",
+   "paginated": false,
+   "path": "/networks/{networkId}/cellularGateway/uplink",
+   "perPageMax": null,
+   "productTypes": [
+    "cellularGateway"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [
+    {
+     "field": "clientId",
+     "list": "/networks/{networkId}/policies/byClient",
+     "paginated": true,
+     "param": "clientId",
+     "perPageMax": 1000,
+     "query": {
+      "timespan": "2678400"
+     }
+    }
+   ],
+   "operationId": "getNetworkClientPolicy",
+   "paginated": false,
+   "path": "/networks/{networkId}/clients/{clientId}/policy",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkFirmwareUpgrades",
+   "paginated": false,
+   "path": "/networks/{networkId}/firmwareUpgrades",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkFirmwareUpgradesStagedEvents",
+   "paginated": false,
+   "path": "/networks/{networkId}/firmwareUpgrades/staged/events",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkFirmwareUpgradesStagedGroups",
+   "items": [
+    {
+     "field": "groupId",
+     "list": "/networks/{networkId}/firmwareUpgrades/staged/groups",
+     "paginated": false,
+     "param": "groupId"
+    }
+   ],
+   "operationId": "getNetworkFirmwareUpgradesStagedGroup",
+   "paginated": false,
+   "path": "/networks/{networkId}/firmwareUpgrades/staged/groups/{groupId}",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkFirmwareUpgradesStagedGroups",
+   "paginated": false,
+   "path": "/networks/{networkId}/firmwareUpgrades/staged/groups",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkFirmwareUpgradesStagedStages",
+   "paginated": false,
+   "path": "/networks/{networkId}/firmwareUpgrades/staged/stages",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkFloorPlans",
+   "items": [
+    {
+     "field": "floorPlanId",
+     "list": "/networks/{networkId}/floorPlans",
+     "paginated": false,
+     "param": "floorPlanId"
+    }
+   ],
+   "operationId": "getNetworkFloorPlan",
+   "paginated": false,
+   "path": "/networks/{networkId}/floorPlans/{floorPlanId}",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkFloorPlans",
+   "paginated": false,
+   "path": "/networks/{networkId}/floorPlans",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkGroupPolicies",
+   "paginated": false,
+   "path": "/networks/{networkId}/groupPolicies",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkGroupPolicies",
+   "items": [
+    {
+     "field": "groupPolicyId",
+     "list": "/networks/{networkId}/groupPolicies",
+     "paginated": false,
+     "param": "groupPolicyId"
+    }
+   ],
+   "operationId": "getNetworkGroupPolicy",
+   "paginated": false,
+   "path": "/networks/{networkId}/groupPolicies/{groupPolicyId}",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkMerakiAuthUsers",
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/merakiAuthUsers",
+     "paginated": false,
+     "param": "merakiAuthUserId"
+    }
+   ],
+   "operationId": "getNetworkMerakiAuthUser",
+   "paginated": false,
+   "path": "/networks/{networkId}/merakiAuthUsers/{merakiAuthUserId}",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": [
+    "password"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkMerakiAuthUsers",
+   "paginated": false,
+   "path": "/networks/{networkId}/merakiAuthUsers",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": [
+    "password"
+   ]
+  },
+  {
+   "coveredBy": "getNetworkMqttBrokers",
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/mqttBrokers",
+     "paginated": false,
+     "param": "mqttBrokerId"
+    }
+   ],
+   "operationId": "getNetworkMqttBroker",
+   "paginated": false,
+   "path": "/networks/{networkId}/mqttBrokers/{mqttBrokerId}",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": [
+    "authentication.password"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkMqttBrokers",
+   "paginated": false,
+   "path": "/networks/{networkId}/mqttBrokers",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": [
+    "authentication.password"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkNetflow",
+   "paginated": false,
+   "path": "/networks/{networkId}/netflow",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkSensorAlertsProfiles",
+   "items": [
+    {
+     "field": "profileId",
+     "list": "/networks/{networkId}/sensor/alerts/profiles",
+     "paginated": false,
+     "param": "id"
+    }
+   ],
+   "operationId": "getNetworkSensorAlertsProfile",
+   "paginated": false,
+   "path": "/networks/{networkId}/sensor/alerts/profiles/{id}",
+   "perPageMax": null,
+   "productTypes": [
+    "sensor"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "recipients.httpServerIds[]"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSensorAlertsProfiles",
+   "paginated": false,
+   "path": "/networks/{networkId}/sensor/alerts/profiles",
+   "perPageMax": null,
+   "productTypes": [
+    "sensor"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "recipients.httpServerIds[]"
+   ]
+  },
+  {
+   "coveredBy": "getNetworkSensorMqttBrokers",
+   "items": [
+    {
+     "field": "mqttBrokerId",
+     "list": "/networks/{networkId}/sensor/mqttBrokers",
+     "paginated": false,
+     "param": "mqttBrokerId"
+    }
+   ],
+   "operationId": "getNetworkSensorMqttBroker",
+   "paginated": false,
+   "path": "/networks/{networkId}/sensor/mqttBrokers/{mqttBrokerId}",
+   "perPageMax": null,
+   "productTypes": [
+    "sensor"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSensorMqttBrokers",
+   "paginated": false,
+   "path": "/networks/{networkId}/sensor/mqttBrokers",
+   "perPageMax": null,
+   "productTypes": [
+    "sensor"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSettings",
+   "paginated": false,
+   "path": "/networks/{networkId}/settings",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": [
+    "localStatusPage.authentication.password"
+   ]
+  },
+  {
+   "coveredBy": "getNetworkSmTargetGroups",
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/sm/targetGroups",
+     "paginated": false,
+     "param": "targetGroupId"
+    }
+   ],
+   "operationId": "getNetworkSmTargetGroup",
+   "paginated": false,
+   "path": "/networks/{networkId}/sm/targetGroups/{targetGroupId}",
+   "perPageMax": null,
+   "productTypes": [
+    "systemsManager"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSmTargetGroups",
+   "paginated": false,
+   "path": "/networks/{networkId}/sm/targetGroups",
+   "perPageMax": null,
+   "productTypes": [
+    "systemsManager"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSnmp",
+   "paginated": false,
+   "path": "/networks/{networkId}/snmp",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": [
+    "communityString",
+    "users[].passphrase"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchAccessControlLists",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/accessControlLists",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchAccessPolicies",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/accessPolicies",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "radiusAccountingServers[].secret",
+    "radiusServers[].secret"
+   ]
+  },
+  {
+   "coveredBy": "getNetworkSwitchAccessPolicies",
+   "items": [
+    {
+     "field": "accessPolicyNumber",
+     "list": "/networks/{networkId}/switch/accessPolicies",
+     "paginated": false,
+     "param": "accessPolicyNumber"
+    }
+   ],
+   "operationId": "getNetworkSwitchAccessPolicy",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/accessPolicies/{accessPolicyNumber}",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "radiusAccountingServers[].secret",
+    "radiusServers[].secret"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchAlternateManagementInterface",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/alternateManagementInterface",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchDhcpServerPolicy",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/dhcpServerPolicy",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchDhcpServerPolicyArpInspectionTrustedServers",
+   "paginated": true,
+   "path": "/networks/{networkId}/switch/dhcpServerPolicy/arpInspection/trustedServers",
+   "perPageMax": 1000,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchDscpToCosMappings",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/dscpToCosMappings",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchLinkAggregations",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/linkAggregations",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchMtu",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/mtu",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchPortSchedules",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/portSchedules",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkSwitchQosRules",
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/switch/qosRules",
+     "paginated": false,
+     "param": "qosRuleId"
+    }
+   ],
+   "operationId": "getNetworkSwitchQosRule",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/qosRules/{qosRuleId}",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchQosRules",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/qosRules",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchQosRulesOrder",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/qosRules/order",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchRoutingMulticast",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/routing/multicast",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkSwitchRoutingMulticastRendezvousPoints",
+   "items": [
+    {
+     "field": "rendezvousPointId",
+     "list": "/networks/{networkId}/switch/routing/multicast/rendezvousPoints",
+     "paginated": false,
+     "param": "rendezvousPointId"
+    }
+   ],
+   "operationId": "getNetworkSwitchRoutingMulticastRendezvousPoint",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/routing/multicast/rendezvousPoints/{rendezvousPointId}",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchRoutingMulticastRendezvousPoints",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/routing/multicast/rendezvousPoints",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchRoutingOspf",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/routing/ospf",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "md5AuthenticationKey.passphrase"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchSettings",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/settings",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkSwitchStacks",
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/switch/stacks",
+     "paginated": false,
+     "param": "switchStackId"
+    }
+   ],
+   "operationId": "getNetworkSwitchStack",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/stacks/{switchStackId}",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkSwitchStackRoutingInterfaces",
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/switch/stacks",
+     "paginated": false,
+     "param": "switchStackId"
+    },
+    {
+     "field": "interfaceId",
+     "list": "/networks/{networkId}/switch/stacks/{switchStackId}/routing/interfaces",
+     "paginated": false,
+     "param": "interfaceId"
+    }
+   ],
+   "operationId": "getNetworkSwitchStackRoutingInterface",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/stacks/{switchStackId}/routing/interfaces/{interfaceId}",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/switch/stacks",
+     "paginated": false,
+     "param": "switchStackId"
+    },
+    {
+     "field": "interfaceId",
+     "list": "/networks/{networkId}/switch/stacks/{switchStackId}/routing/interfaces",
+     "paginated": false,
+     "param": "interfaceId"
+    }
+   ],
+   "operationId": "getNetworkSwitchStackRoutingInterfaceDhcp",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/stacks/{switchStackId}/routing/interfaces/{interfaceId}/dhcp",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/switch/stacks",
+     "paginated": false,
+     "param": "switchStackId"
+    }
+   ],
+   "operationId": "getNetworkSwitchStackRoutingInterfaces",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/stacks/{switchStackId}/routing/interfaces",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkSwitchStackRoutingStaticRoutes",
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/switch/stacks",
+     "paginated": false,
+     "param": "switchStackId"
+    },
+    {
+     "field": "staticRouteId",
+     "list": "/networks/{networkId}/switch/stacks/{switchStackId}/routing/staticRoutes",
+     "paginated": false,
+     "param": "staticRouteId"
+    }
+   ],
+   "operationId": "getNetworkSwitchStackRoutingStaticRoute",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/stacks/{switchStackId}/routing/staticRoutes/{staticRouteId}",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/switch/stacks",
+     "paginated": false,
+     "param": "switchStackId"
+    }
+   ],
+   "operationId": "getNetworkSwitchStackRoutingStaticRoutes",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/stacks/{switchStackId}/routing/staticRoutes",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchStacks",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/stacks",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchStormControl",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/stormControl",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSwitchStp",
+   "paginated": false,
+   "path": "/networks/{networkId}/switch/stp",
+   "perPageMax": null,
+   "productTypes": [
+    "switch"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkSyslogServers",
+   "paginated": false,
+   "path": "/networks/{networkId}/syslogServers",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkTrafficAnalysis",
+   "paginated": false,
+   "path": "/networks/{networkId}/trafficAnalysis",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkVlanProfiles",
+   "items": [
+    {
+     "field": "iname",
+     "list": "/networks/{networkId}/vlanProfiles",
+     "paginated": false,
+     "param": "iname"
+    }
+   ],
+   "operationId": "getNetworkVlanProfile",
+   "paginated": false,
+   "path": "/networks/{networkId}/vlanProfiles/{iname}",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkVlanProfiles",
+   "paginated": false,
+   "path": "/networks/{networkId}/vlanProfiles",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkVlanProfilesAssignmentsByDevice",
+   "paginated": true,
+   "path": "/networks/{networkId}/vlanProfiles/assignments/byDevice",
+   "perPageMax": 1000,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkWebhooksHttpServers",
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/webhooks/httpServers",
+     "paginated": false,
+     "param": "httpServerId"
+    }
+   ],
+   "operationId": "getNetworkWebhooksHttpServer",
+   "paginated": false,
+   "path": "/networks/{networkId}/webhooks/httpServers/{httpServerId}",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": [
+    "id",
+    "sharedSecret",
+    "url"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkWebhooksHttpServers",
+   "paginated": false,
+   "path": "/networks/{networkId}/webhooks/httpServers",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": [
+    "id",
+    "sharedSecret",
+    "url"
+   ]
+  },
+  {
+   "coveredBy": "getNetworkWebhooksPayloadTemplates",
+   "items": [
+    {
+     "field": "payloadTemplateId",
+     "list": "/networks/{networkId}/webhooks/payloadTemplates",
+     "paginated": false,
+     "param": "payloadTemplateId"
+    }
+   ],
+   "operationId": "getNetworkWebhooksPayloadTemplate",
+   "paginated": false,
+   "path": "/networks/{networkId}/webhooks/payloadTemplates/{payloadTemplateId}",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": [
+    "body",
+    "headers[].template"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkWebhooksPayloadTemplates",
+   "paginated": false,
+   "path": "/networks/{networkId}/webhooks/payloadTemplates",
+   "perPageMax": null,
+   "productTypes": [],
+   "scope": "network",
+   "secretPaths": [
+    "body",
+    "headers[].template"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkWirelessAlternateManagementInterface",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/alternateManagementInterface",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkWirelessBilling",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/billing",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkWirelessBluetoothSettings",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/bluetooth/settings",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkWirelessElectronicShelfLabel",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/electronicShelfLabel",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkWirelessEthernetPortsProfiles",
+   "items": [
+    {
+     "field": "profileId",
+     "list": "/networks/{networkId}/wireless/ethernet/ports/profiles",
+     "paginated": false,
+     "param": "profileId"
+    }
+   ],
+   "operationId": "getNetworkWirelessEthernetPortsProfile",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ethernet/ports/profiles/{profileId}",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkWirelessEthernetPortsProfiles",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ethernet/ports/profiles",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkWirelessRfProfiles",
+   "items": [
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/wireless/rfProfiles",
+     "paginated": false,
+     "param": "rfProfileId"
+    }
+   ],
+   "operationId": "getNetworkWirelessRfProfile",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/rfProfiles/{rfProfileId}",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkWirelessRfProfiles",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/rfProfiles",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkWirelessSettings",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/settings",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkWirelessSsids",
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/wireless/ssids",
+     "paginated": false,
+     "param": "number"
+    }
+   ],
+   "operationId": "getNetworkWirelessSsid",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids/{number}",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "activeDirectory.credentials.password",
+    "ldap.credentials.password",
+    "psk",
+    "radiusAccountingServers[].secret",
+    "radiusServers[].secret"
+   ]
+  },
+  {
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/wireless/ssids",
+     "paginated": false,
+     "param": "number"
+    }
+   ],
+   "operationId": "getNetworkWirelessSsidBonjourForwarding",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids/{number}/bonjourForwarding",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/wireless/ssids",
+     "paginated": false,
+     "param": "number"
+    }
+   ],
+   "operationId": "getNetworkWirelessSsidDeviceTypeGroupPolicies",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids/{number}/deviceTypeGroupPolicies",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/wireless/ssids",
+     "paginated": false,
+     "param": "number"
+    }
+   ],
+   "operationId": "getNetworkWirelessSsidEapOverride",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids/{number}/eapOverride",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/wireless/ssids",
+     "paginated": false,
+     "param": "number"
+    }
+   ],
+   "operationId": "getNetworkWirelessSsidFirewallL3FirewallRules",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids/{number}/firewall/l3FirewallRules",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/wireless/ssids",
+     "paginated": false,
+     "param": "number"
+    }
+   ],
+   "operationId": "getNetworkWirelessSsidFirewallL7FirewallRules",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids/{number}/firewall/l7FirewallRules",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/wireless/ssids",
+     "paginated": false,
+     "param": "number"
+    }
+   ],
+   "operationId": "getNetworkWirelessSsidHotspot20",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids/{number}/hotspot20",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getNetworkWirelessSsidIdentityPsks",
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/wireless/ssids",
+     "paginated": false,
+     "param": "number"
+    },
+    {
+     "field": "id",
+     "list": "/networks/{networkId}/wireless/ssids/{number}/identityPsks",
+     "paginated": false,
+     "param": "identityPskId"
+    }
+   ],
+   "operationId": "getNetworkWirelessSsidIdentityPsk",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids/{number}/identityPsks/{identityPskId}",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "passphrase"
+   ]
+  },
+  {
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/wireless/ssids",
+     "paginated": false,
+     "param": "number"
+    }
+   ],
+   "operationId": "getNetworkWirelessSsidIdentityPsks",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids/{number}/identityPsks",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "passphrase"
+   ]
+  },
+  {
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/wireless/ssids",
+     "paginated": false,
+     "param": "number"
+    }
+   ],
+   "operationId": "getNetworkWirelessSsidOverrides",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids/{number}/overrides",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/wireless/ssids",
+     "paginated": false,
+     "param": "number"
+    }
+   ],
+   "operationId": "getNetworkWirelessSsidSchedules",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids/{number}/schedules",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/wireless/ssids",
+     "paginated": false,
+     "param": "number"
+    }
+   ],
+   "operationId": "getNetworkWirelessSsidSplashSettings",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids/{number}/splash/settings",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "redirectUrl",
+    "splashUrl"
+   ]
+  },
+  {
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/wireless/ssids",
+     "paginated": false,
+     "param": "number"
+    }
+   ],
+   "operationId": "getNetworkWirelessSsidTrafficShapingRules",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids/{number}/trafficShaping/rules",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [
+    {
+     "field": "number",
+     "list": "/networks/{networkId}/wireless/ssids",
+     "paginated": false,
+     "param": "number"
+    }
+   ],
+   "operationId": "getNetworkWirelessSsidVpn",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids/{number}/vpn",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getNetworkWirelessSsids",
+   "paginated": false,
+   "path": "/networks/{networkId}/wireless/ssids",
+   "perPageMax": null,
+   "productTypes": [
+    "wireless"
+   ],
+   "scope": "network",
+   "secretPaths": [
+    "activeDirectory.credentials.password",
+    "ldap.credentials.password",
+    "psk",
+    "radiusAccountingServers[].secret",
+    "radiusServers[].secret"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getOrganization",
+   "paginated": false,
+   "path": "/organizations/{organizationId}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getOrganizationAdaptivePolicyAcls",
+   "items": [
+    {
+     "field": "aclId",
+     "list": "/organizations/{organizationId}/adaptivePolicy/acls",
+     "paginated": false,
+     "param": "aclId"
+    }
+   ],
+   "operationId": "getOrganizationAdaptivePolicyAcl",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/adaptivePolicy/acls/{aclId}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationAdaptivePolicyAcls",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/adaptivePolicy/acls",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getOrganizationAdaptivePolicyGroups",
+   "items": [
+    {
+     "field": "groupId",
+     "list": "/organizations/{organizationId}/adaptivePolicy/groups",
+     "paginated": false,
+     "param": "id"
+    }
+   ],
+   "operationId": "getOrganizationAdaptivePolicyGroup",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/adaptivePolicy/groups/{id}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationAdaptivePolicyGroups",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/adaptivePolicy/groups",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationAdaptivePolicyPolicies",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/adaptivePolicy/policies",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getOrganizationAdaptivePolicyPolicies",
+   "items": [
+    {
+     "field": "adaptivePolicyId",
+     "list": "/organizations/{organizationId}/adaptivePolicy/policies",
+     "paginated": false,
+     "param": "id"
+    }
+   ],
+   "operationId": "getOrganizationAdaptivePolicyPolicy",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/adaptivePolicy/policies/{id}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationAdaptivePolicySettings",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/adaptivePolicy/settings",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationAdmins",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/admins",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationAlertsProfiles",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/alerts/profiles",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": [
+    "recipients.httpServerIds[]"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceDevicesInterfacesL3",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/appliance/devices/interfaces/l3",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceDevicesInterfacesPortsByDevice",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/appliance/devices/interfaces/ports/byDevice",
+   "perDevice": {
+    "productType": "appliance",
+    "query": "serials[]"
+   },
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceDevicesRedundancyByNetwork",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/appliance/devices/redundancy/byNetwork",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceDnsLocalProfiles",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/appliance/dns/local/profiles",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceDnsLocalProfilesAssignments",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/appliance/dns/local/profiles/assignments",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceDnsLocalRecords",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/appliance/dns/local/records",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceDnsSplitProfiles",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/appliance/dns/split/profiles",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceDnsSplitProfilesAssignments",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/appliance/dns/split/profiles/assignments",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceFirewallMulticastForwardingByNetwork",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/appliance/firewall/multicastForwarding/byNetwork",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceRoutingVrfsSettings",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/appliance/routing/vrfs/settings",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceSecurityIntrusion",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/appliance/security/intrusion",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceSecurityIntrusionPolicies",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/appliance/security/intrusion/policies",
+   "perPageMax": 100,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceSecurityIntrusionRuleGroupsOverrides",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/appliance/security/intrusion/ruleGroups/overrides",
+   "perPageMax": 100,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceSecurityIntrusionRulesOverrides",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/appliance/security/intrusion/rules/overrides",
+   "perPageMax": 100,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceTrafficShapingVpnExclusionsByNetwork",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/appliance/trafficShaping/vpnExclusions/byNetwork",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceUplinksNatByNetwork",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/appliance/uplinks/nat/byNetwork",
+   "perPageMax": 100000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceVpnSiteToSiteIpsecPeersSlas",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/appliance/vpn/siteToSite/ipsec/peers/slas",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": [
+    "items[].uri"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceVpnThirdPartyVPNPeers",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/appliance/vpn/thirdPartyVPNPeers",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": [
+    "peers[].ebgpNeighbor.authentication.password",
+    "peers[].secret"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceVpnVpnFirewallRules",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/appliance/vpn/vpnFirewallRules",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationAssuranceAlertsProfiles",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/assurance/alerts/profiles",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": [
+    "items[].configuration.alertDestinations.webhook.recipients[].id",
+    "items[].configuration.alertDestinations.webhook.recipients[].url"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationBrandingPolicies",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/brandingPolicies",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationBrandingPoliciesPriorities",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/brandingPolicies/priorities",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getOrganizationBrandingPolicies",
+   "items": [
+    {
+     "field": null,
+     "list": "/organizations/{organizationId}/brandingPolicies",
+     "paginated": false,
+     "param": "brandingPolicyId"
+    }
+   ],
+   "operationId": "getOrganizationBrandingPolicy",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/brandingPolicies/{brandingPolicyId}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getOrganizationCameraCustomAnalyticsArtifacts",
+   "items": [
+    {
+     "field": "artifactId",
+     "list": "/organizations/{organizationId}/camera/customAnalytics/artifacts",
+     "paginated": false,
+     "param": "artifactId"
+    }
+   ],
+   "operationId": "getOrganizationCameraCustomAnalyticsArtifact",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/camera/customAnalytics/artifacts/{artifactId}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationCameraCustomAnalyticsArtifacts",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/camera/customAnalytics/artifacts",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getOrganizationCameraRoles",
+   "items": [
+    {
+     "field": null,
+     "list": "/organizations/{organizationId}/camera/roles",
+     "paginated": false,
+     "param": "roleId"
+    }
+   ],
+   "operationId": "getOrganizationCameraRole",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/camera/roles/{roleId}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationCameraRoles",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/camera/roles",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationCampusGatewayClusters",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/campusGateway/clusters",
+   "perPageMax": 100,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationCampusGatewayClustersTunnelingByClusterByNetwork",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/campusGateway/clusters/tunneling/byCluster/byNetwork",
+   "perPageMax": 100,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationCellularGatewayEsimsServiceProvidersAccounts",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/cellularGateway/esims/serviceProviders/accounts",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": [
+    "apiKey"
+   ]
+  },
+  {
+   "coveredBy": "getOrganizationConfigTemplates",
+   "items": [
+    {
+     "field": "id",
+     "list": "/organizations/{organizationId}/configTemplates",
+     "paginated": false,
+     "param": "configTemplateId"
+    }
+   ],
+   "operationId": "getOrganizationConfigTemplate",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/configTemplates/{configTemplateId}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getOrganizationConfigTemplateSwitchProfilePorts",
+   "items": [
+    {
+     "field": "id",
+     "list": "/organizations/{organizationId}/configTemplates",
+     "paginated": false,
+     "param": "configTemplateId"
+    },
+    {
+     "field": "switchProfileId",
+     "list": "/organizations/{organizationId}/configTemplates/{configTemplateId}/switch/profiles",
+     "paginated": false,
+     "param": "profileId"
+    },
+    {
+     "field": "portId",
+     "list": "/organizations/{organizationId}/configTemplates/{configTemplateId}/switch/profiles/{profileId}/ports",
+     "paginated": false,
+     "param": "portId"
+    }
+   ],
+   "operationId": "getOrganizationConfigTemplateSwitchProfilePort",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/configTemplates/{configTemplateId}/switch/profiles/{profileId}/ports/{portId}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [
+    {
+     "field": "id",
+     "list": "/organizations/{organizationId}/configTemplates",
+     "paginated": false,
+     "param": "configTemplateId"
+    },
+    {
+     "field": "switchProfileId",
+     "list": "/organizations/{organizationId}/configTemplates/{configTemplateId}/switch/profiles",
+     "paginated": false,
+     "param": "profileId"
+    }
+   ],
+   "operationId": "getOrganizationConfigTemplateSwitchProfilePorts",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/configTemplates/{configTemplateId}/switch/profiles/{profileId}/ports",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationConfigTemplates",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/configTemplates",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationDevicesCellularDataProfiles",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/devices/cellular/data/profiles",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationDevicesCellularDataProfilesAssignments",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/devices/cellular/data/profiles/assignments",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationDevicesCellularGeolocations",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/devices/cellular/geolocations",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationDevicesCellularUplinksBandsByDevice",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/devices/cellular/uplinks/bands/byDevice",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationDevicesPacketCaptureSchedules",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/devices/packetCapture/schedules",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationDevicesSyslogServersByNetwork",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/devices/syslog/servers/byNetwork",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getOrganizationEarlyAccessFeaturesOptIns",
+   "items": [
+    {
+     "field": "id",
+     "list": "/organizations/{organizationId}/earlyAccess/features/optIns",
+     "paginated": false,
+     "param": "optInId"
+    }
+   ],
+   "operationId": "getOrganizationEarlyAccessFeaturesOptIn",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/earlyAccess/features/optIns/{optInId}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationEarlyAccessFeaturesOptIns",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/earlyAccess/features/optIns",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getOrganizationInsightMonitoredMediaServers",
+   "items": [
+    {
+     "field": "id",
+     "list": "/organizations/{organizationId}/insight/monitoredMediaServers",
+     "paginated": false,
+     "param": "monitoredMediaServerId"
+    }
+   ],
+   "operationId": "getOrganizationInsightMonitoredMediaServer",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/insight/monitoredMediaServers/{monitoredMediaServerId}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "licenseRequired": "Meraki Insight",
+   "operationId": "getOrganizationInsightMonitoredMediaServers",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/insight/monitoredMediaServers",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationIntegrationsXdrNetworks",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/integrations/xdr/networks",
+   "perPageMax": 100,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationLoginSecurity",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/loginSecurity",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationNetworks",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/networks",
+   "perPageMax": 100000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationNetworksGroups",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/networks/groups",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationPoliciesGlobalFirewallRulesets",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/policies/global/firewall/rulesets",
+   "perPageMax": 100,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationPoliciesGlobalFirewallRulesetsRules",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/policies/global/firewall/rulesets/rules",
+   "perPageMax": 100,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationPoliciesGlobalGroupPolicies",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/policies/global/group/policies",
+   "perPageMax": 100,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationPoliciesGlobalGroupPoliciesAdaptivePolicyGroupsAssignments",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/policies/global/group/policies/adaptivePolicyGroups/assignments",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationPoliciesGlobalGroupPoliciesApplianceVlansAssignments",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/policies/global/group/policies/appliance/vlans/assignments",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationPoliciesGlobalGroupPoliciesApplianceVlansAssignmentsByVlan",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/policies/global/group/policies/appliance/vlans/assignments/byVlan",
+   "perPageMax": 100,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationPoliciesGlobalGroupPoliciesFirewallRulesetsAssignments",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/policies/global/group/policies/firewall/rulesets/assignments",
+   "perPageMax": 100,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationPoliciesGlobalGroupPoliciesNetworksAssignments",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/policies/global/group/policies/networks/assignments",
+   "perPageMax": 100,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getOrganizationPolicyObjects",
+   "items": [
+    {
+     "field": "id",
+     "list": "/organizations/{organizationId}/policyObjects",
+     "paginated": true,
+     "param": "policyObjectId",
+     "perPageMax": 5000
+    }
+   ],
+   "operationId": "getOrganizationPolicyObject",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/policyObjects/{policyObjectId}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationPolicyObjects",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/policyObjects",
+   "perPageMax": 5000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getOrganizationPolicyObjectsGroups",
+   "items": [
+    {
+     "field": "id",
+     "list": "/organizations/{organizationId}/policyObjects/groups",
+     "paginated": true,
+     "param": "policyObjectGroupId",
+     "perPageMax": 1000
+    }
+   ],
+   "operationId": "getOrganizationPolicyObjectsGroup",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/policyObjects/groups/{policyObjectGroupId}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationPolicyObjectsGroups",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/policyObjects/groups",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationSaml",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/saml",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getOrganizationSamlIdps",
+   "items": [
+    {
+     "field": "idpId",
+     "list": "/organizations/{organizationId}/saml/idps",
+     "paginated": false,
+     "param": "idpId"
+    }
+   ],
+   "operationId": "getOrganizationSamlIdp",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/saml/idps/{idpId}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationSamlIdps",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/saml/idps",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getOrganizationSamlRoles",
+   "items": [
+    {
+     "field": "id",
+     "list": "/organizations/{organizationId}/samlRoles",
+     "paginated": false,
+     "param": "samlRoleId"
+    }
+   ],
+   "operationId": "getOrganizationSamlRole",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/samlRoles/{samlRoleId}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationSamlRoles",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/samlRoles",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationSaseSites",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/sase/sites",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "coveredBy": "getOrganizationSmAdminsRoles",
+   "items": [
+    {
+     "field": "roleId",
+     "list": "/organizations/{organizationId}/sm/admins/roles",
+     "paginated": true,
+     "param": "roleId",
+     "perPageMax": 1000
+    }
+   ],
+   "operationId": "getOrganizationSmAdminsRole",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/sm/admins/roles/{roleId}",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationSmAdminsRoles",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/sm/admins/roles",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationSmSentryPoliciesAssignmentsByNetwork",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/sm/sentry/policies/assignments/byNetwork",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationSnmp",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/snmp",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": [
+    "v2CommunityString",
+    "v3AuthPass",
+    "v3PrivPass"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationSplashThemes",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/splash/themes",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessAirMarshalRules",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/wireless/airMarshal/rules",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessAirMarshalSettingsByNetwork",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/wireless/airMarshal/settings/byNetwork",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessDevicesRadsecCertificatesAuthorities",
+   "paginated": false,
+   "path": "/organizations/{organizationId}/wireless/devices/radsec/certificates/authorities",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessLocationScanningByNetwork",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/wireless/location/scanning/byNetwork",
+   "perPageMax": 250,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessLocationScanningReceivers",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/wireless/location/scanning/receivers",
+   "perPageMax": 250,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": [
+    "sharedSecret",
+    "url"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessMqttSettings",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/wireless/mqtt/settings",
+   "perPageMax": 250,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessRadioRrmByNetwork",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/wireless/radio/rrm/byNetwork",
+   "perPageMax": null,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessSsidsFirewallIsolationAllowlistEntries",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/wireless/ssids/firewall/isolation/allowlist/entries",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessSsidsOpenRoamingByNetwork",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/wireless/ssids/openRoaming/byNetwork",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessSsidsOweByNetwork",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/wireless/ssids/owe/byNetwork",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessSsidsProfiles",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/wireless/ssids/profiles",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": [
+    "ssid.security.encryption.passphrase",
+    "ssid.splash.captivePortal.external.url",
+    "ssid.splash.redirect.override.url"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessSsidsProfilesAssignments",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/wireless/ssids/profiles/assignments",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessZigbeeByNetwork",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/wireless/zigbee/byNetwork",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": [
+    "lockManagement.password"
+   ]
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessZigbeeDevices",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/wireless/zigbee/devices",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationWirelessZigbeeDoorLocks",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/wireless/zigbee/doorLocks",
+   "perPageMax": 500,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  }
+ ],
+ "source": {
+  "commit": "c88b7cf5b904179e4dd2db1eafb6aa5f47ed2ab4",
+  "file": "openapi/spec3.json",
+  "repo": "github.com/meraki/openapi",
+  "sha256": "a63e6b8e6f54b6ec3238878205f0c6241245c3ff43a8c2a676f12b428cd76e3d",
+  "version": "1.75.0"
+ }
+}

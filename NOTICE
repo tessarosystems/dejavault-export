@@ -1,0 +1,64 @@
+DejaVault Export
+Copyright 2026 Tessaro Systems LLC
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The read list
+
+The file src/dejavault_export/data/sections.json lists the configuration sections the tool reads.
+Tessaro Systems generated it with its own tooling from Cisco's published OpenAPI specification for
+the Meraki Dashboard API:
+
+  repository  https://github.com/meraki/openapi
+  file        openapi/spec3.json
+  commit      c88b7cf5b904179e4dd2db1eafb6aa5f47ed2ab4
+  version     1.75.0
+  sha256      a63e6b8e6f54b6ec3238878205f0c6241245c3ff43a8c2a676f12b428cd76e3d
+
+The list holds only operation names, URL paths, scopes, product types, paging limits and the names
+of response fields that carry secrets. It reproduces no descriptions, schemas, examples or other
+text from the specification.
+
+License of the specification, checked on November 29, 2026: the meraki/openapi repository has no LICENSE
+file (the GitHub API reports no license for it, and its default branch at commit 666b3fa holds only
+README.md, spec2.json, spec3.json, an openapi folder and a .github folder). Its README states no
+terms, and the specification's info block names a contact but no license and no terms of service.
+We found nothing in the repository that grants or forbids redistribution. The same operation names
+and paths are published by Cisco under the MIT License in its official Python library,
+https://github.com/meraki/dashboard-api-python. Operation names and URL paths are the interface
+every Dashboard API client has to call, and this tool uses them only to make those calls.
+
+Trademarks
+
+Not affiliated with or endorsed by Cisco. Cisco and Meraki are registered trademarks of Cisco
+Systems, Inc. and/or its affiliates.
+
+Test fixture from Cisco's Meraki Python library
+
+tests/fixtures/meraki-sdk-4.7.0-get-operations.json lists the operation name and path of every GET
+call in release 4.7.0 of Cisco's official Meraki Python library (https://pypi.org/project/meraki/4.7.0/,
+wheel sha256 3f9e5c65ced5257ac8a3bf92222911505e143013365401bb7cca7e0484f6b2c9, built for Dashboard API
+1.75.1), extracted by scripts/extract_sdk_operations.py. A test checks the read list against it. That
+library is distributed under the MIT License:
+
+  Copyright (c) 2020 Cisco Systems, Inc. and/or its affiliates
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+  associated documentation files (the "Software"), to deal in the Software without restriction,
+  including without limitation the rights to use, copy, modify, merge, publish, distribute,
+  sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or
+  substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+  NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
+  OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+  CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Third party software
+
+At run time the tool uses httpx (BSD 3 Clause License), which is installed as a dependency and is
+not included in this repository.

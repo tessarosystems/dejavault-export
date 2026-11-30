@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dejavault-export"
+version = "1.0.0"
+description = "Read only configuration export for Cisco Meraki"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [{ name = "Tessaro Systems LLC" }]
+dependencies = ["httpx>=0.26,<1"]
+keywords = ["meraki", "backup", "export", "configuration", "network"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: System :: Networking",
+  "Topic :: System :: Archiving :: Backup",
+  "Environment :: Console",
+]
+
+[project.urls]
+Homepage = "https://tessarosystems.com/dejavault/meraki-backup"
+Source = "https://github.com/tessarosystems/dejavault-export"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.scripts]
+dejavault-export = "dejavault_export.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dejavault_export"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "scripts", "README.md", "LICENSE", "NOTICE", "SECURITY.md", "CHANGELOG.md", "CONTRIBUTING.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "S108"]
