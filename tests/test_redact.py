@@ -1,3 +1,5 @@
+# Copyright 2026 Tessaro Systems LLC
+# SPDX-License-Identifier: Apache-2.0
 import json
 
 from dejavault_export.redact import REDACTED, redact, redact_change

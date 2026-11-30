@@ -1,3 +1,5 @@
+# Copyright 2026 Tessaro Systems LLC
+# SPDX-License-Identifier: Apache-2.0
 """Checks on the files that make the repository ready to publish."""
 
 import re
@@ -57,13 +59,13 @@ def test_ci_runs_windows_and_python_314():
 
 def test_prose_has_no_hyphens_or_dashes():
     for name in ("README.md", "SECURITY.md", "CHANGELOG.md", "CONTRIBUTING.md", "docs/dockerhub.md"):
-        t = re.sub(r"```.*?```|<!--.*?-->", "", text(name), flags=re.S)
+        t = re.sub(r"```.*?```|<!--.*?-->", "", text(name), flags=re.DOTALL)
         # Code, badges, URLs, addresses and ISO dates are not prose.
         t = re.sub(r"`[^`]*`|\[!\[.*?\)\]\(.*?\)|https?://\S+|\S+@\S+|\d{4}-\d{2}-\d{2}", "", t)
         for line in t.splitlines():
             if re.fullmatch(r"[\s|:\-]*", line):
                 continue
-            assert not re.search(r"[-–—]", line), f"{name}: {line}"
+            assert not re.search(r"[-\u2013\u2014]", line), f"{name}: {line}"
 
 
 def test_dockerfile_is_pinned_small_and_runs_without_root():
@@ -101,5 +103,47 @@ def test_docker_hub_description_fits_its_limits():
 
 
 def test_changelog_has_the_docker_release():
-    assert "## 1.0.1 (unreleased)" in text("CHANGELOG.md")
+    assert "## 1.0.1 (2026-11-30)" in text("CHANGELOG.md")
     assert "## Run with Docker" in text("README.md")
+
+
+def test_version_is_the_same_everywhere():
+    from dejavault_export import __version__
+    project = re.search(r'^version = "([^"]+)"', text("pyproject.toml"), re.MULTILINE).group(1)
+    docker = re.search(r"^ARG VERSION=(\S+)$", text("Dockerfile"), re.MULTILINE).group(1)
+    newest = re.search(r"^## (\S+) \(", text("CHANGELOG.md"), re.MULTILINE).group(1)
+    assert __version__ == project == docker == newest == "1.0.1"
+
+
+def test_image_installs_hashed_dependencies_from_a_bind_mount():
+    d = text("Dockerfile")
+    assert "--mount=type=bind,from=build,source=/wheels,target=/tmp/wheels" in d
+    assert "--mount=type=bind,source=constraints.txt" in d
+    assert "pip install --require-hashes --no-deps -r /tmp/constraints.txt" in d
+    assert "COPY --from=build" not in d, "the wheel must not stay in a layer"
+    assert "!constraints.txt" in text(".dockerignore").splitlines()
+    pins = re.findall(r"^([A-Za-z0-9_.-]+)==(\S+) \\$", text("constraints.txt"), re.MULTILINE)
+    assert ("httpx", "0.29.0") in pins
+    blocks = re.split(r"^(?=[A-Za-z0-9_.-]+==)", text("constraints.txt"), flags=re.MULTILINE)[1:]
+    assert len(blocks) == len(pins) and all("--hash=sha256:" in b for b in blocks)
+
+
+def test_every_workflow_action_is_pinned_by_commit():
+    for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
+        uses = re.findall(r"uses: ([\w./-]+)@(\S+)", wf.read_text(encoding="utf-8"))
+        assert uses, wf.name
+        for action, ref in uses:
+            assert re.fullmatch(r"[0-9a-f]{40}", ref), f"{wf.name}: {action}@{ref}"
+
+
+def test_strict_lint_selection_is_enforced():
+    toml = text("pyproject.toml")
+    assert 'select = ["ALL"]' in toml
+    assert '"src/dejavault_export/sections.py" = ["N815"]' in toml
+
+
+def test_every_python_file_carries_the_license_header():
+    for f in [*ROOT.glob("src/**/*.py"), *ROOT.glob("tests/**/*.py"), *ROOT.glob("scripts/*.py")]:
+        head = f.read_text(encoding="utf-8").splitlines()[:3]
+        assert "# Copyright 2026 Tessaro Systems LLC" in head, f
+        assert "# SPDX-License-Identifier: Apache-2.0" in head, f

@@ -1,3 +1,5 @@
+# Copyright 2026 Tessaro Systems LLC
+# SPDX-License-Identifier: Apache-2.0
 import json
 import os
 import stat
@@ -188,7 +190,7 @@ def test_output_folder_is_0700_on_every_run_and_files_are_0600(env_key, fake, tm
     out = tmp_path / "export"
     run(fake, "--org", ORG, "--out", str(out))
     assert stat.S_IMODE(out.stat().st_mode) == 0o700
-    os.chmod(out, 0o755)  # noqa: S103 (opened up on purpose, to prove the next run closes it)
+    out.chmod(0o755)  # opened up on purpose, to prove the next run closes it again
     run(fake, "--org", ORG, "--out", str(out))
     assert stat.S_IMODE(out.stat().st_mode) == 0o700
     files = list(out.rglob("*.json"))
@@ -217,7 +219,8 @@ def test_a_folder_that_cannot_be_written_exits_2_with_one_line(env_key, fake, tm
 
 def test_unexpected_errors_exit_4_with_one_line_and_no_secrets(env_key, tmp_path, capsys):
     def boom(request):
-        raise RuntimeError(f"surprise {request.headers.get('Authorization')}")
+        msg = f"surprise {request.headers.get('Authorization')}"
+        raise RuntimeError(msg)
     code = cli.main(["--org", ORG, "--out", str(tmp_path / "x")], transport=httpx.MockTransport(boom),
                     sleep=lambda s: None)
     err = capsys.readouterr().err
@@ -258,7 +261,7 @@ def test_400_is_not_available_only_when_meraki_says_the_feature_does_not_apply(e
     assert by[("N_1", "getNetworkApplianceVpnBgp")]["status"] == "not_available"
 
 
-@pytest.mark.parametrize("status, expected", [(200, "covered"), (500, "failed"), (404, "not_available")])
+@pytest.mark.parametrize(("status", "expected"), [(200, "covered"), (500, "failed"), (404, "not_available")])
 def test_covered_takes_the_list_status(env_key, fake, tmp_path, status, expected):
     if status != 200:
         fake.routes["/networks/N_1/wireless/ssids"] = fake.error(status, "list trouble")
@@ -292,7 +295,7 @@ def test_a_socks_proxy_without_socks_support_exits_2_with_one_line(env_key, monk
     monkeypatch.setattr(builtins, "__import__", no_socksio)
     assert cli.main([]) == 2
     err = capsys.readouterr().err.strip().splitlines()
-    assert len(err) == 1 and 'httpx[socks]' in err[0] and "Traceback" not in err[0]
+    assert len(err) == 1 and "httpx[socks]" in err[0] and "Traceback" not in err[0]
 
 
 def test_hidden_prompt_gives_up_after_its_timeout(monkeypatch, fake, capsys):

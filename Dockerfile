@@ -15,7 +15,7 @@ COPY src ./src
 RUN pip wheel --no-deps --wheel-dir /wheels .
 
 FROM ${PYTHON_IMAGE}
-ARG VERSION=1.0.0
+ARG VERSION=1.0.1
 LABEL org.opencontainers.image.title="DejaVault Export" \
       org.opencontainers.image.description="Read only configuration export for Cisco Meraki" \
       org.opencontainers.image.source="https://github.com/tessarosystems/dejavault-export" \
@@ -24,9 +24,13 @@ LABEL org.opencontainers.image.title="DejaVault Export" \
       org.opencontainers.image.vendor="Tessaro Systems LLC" \
       org.opencontainers.image.version="${VERSION}"
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
-COPY --from=build /wheels /tmp/wheels
-RUN pip install /tmp/wheels/*.whl \
- && rm -rf /tmp/wheels \
+# The dependencies come from constraints.txt, pinned with hashes; the tool's own wheel is mounted
+# from the build stage for the install only, so it leaves no copy in a layer.
+RUN --mount=type=bind,source=constraints.txt,target=/tmp/constraints.txt \
+    --mount=type=bind,from=build,source=/wheels,target=/tmp/wheels \
+    pip install --require-hashes --no-deps -r /tmp/constraints.txt \
+ && pip install --no-deps --no-index /tmp/wheels/*.whl \
+ && pip check \
  && groupadd --gid 10001 export \
  && useradd --uid 10001 --gid 10001 --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin export \
  && mkdir /out \

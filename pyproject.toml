@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dejavault-export"
-version = "1.0.0"
+version = "1.0.1"
 description = "Read only configuration export for Cisco Meraki"
 readme = "README.md"
 license = "Apache-2.0"
@@ -35,7 +35,8 @@ dejavault-export = "dejavault_export.cli:main"
 packages = ["src/dejavault_export"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "scripts", "README.md", "LICENSE", "NOTICE", "SECURITY.md", "CHANGELOG.md", "CONTRIBUTING.md"]
+include = ["src", "tests", "scripts", "README.md", "LICENSE", "NOTICE", "SECURITY.md", "CHANGELOG.md", "CONTRIBUTING.md",
+           "constraints.txt", "Dockerfile"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -45,8 +46,38 @@ line-length = 130
 target-version = "py310"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "S"]
-ignore = ["S101"]
+# Every rule ruff has, minus the few below that conflict with each other or with how this tool works.
+select = ["ALL"]
+ignore = [
+  "ANN401",  # values are parsed JSON from the Meraki API, which is genuinely Any
+  "COM812",  # trailing commas are a formatter's choice and conflict with it
+  "D203",    # conflicts with D211 (no blank line before a class docstring)
+  "D213",    # conflicts with D212 (the summary starts on the docstring's first line)
+  "D105",    # magic methods (__enter__, __exit__) are documented by the protocol they implement
+]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S105", "S106", "S108"]
+# Field names mirror Meraki's camelCase JSON (operationId, perPageMax), so they match the read list.
+"src/dejavault_export/sections.py" = ["N815"]
+"tests/**" = [
+  "S101",     # pytest uses assert
+  "ANN",      # test functions and fake handlers need no annotations
+  "D",        # a test's name says what it checks
+  "PLR2004",  # expected values are clearest written out
+  "PT018",    # a compound assertion states one fact
+  "ARG001",   # fake transports must accept the request even when they ignore it
+  "ARG005",
+  "SLF001",   # tests check the client's internals, such as its transport chain
+  "INP001",   # tests are a folder of modules, not a package
+  "PLC0415",  # imports inside a test keep its dependencies local to it
+  "S105",     # fake keys and secrets
+  "S106",
+  "S108",     # fake temporary paths
+  "FBT003",   # boolean literals in calls to fakes
+  "EM101",    # messages written inline in fakes
+  "TRY003",
+]
+"scripts/**" = [
+  "INP001",   # scripts are run directly, not imported
+  "T201",     # a script reports what it wrote
+]

@@ -1,3 +1,5 @@
+# Copyright 2026 Tessaro Systems LLC
+# SPDX-License-Identifier: Apache-2.0
 import json
 import re
 from pathlib import Path

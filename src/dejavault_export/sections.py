@@ -1,3 +1,5 @@
+# Copyright 2026 Tessaro Systems LLC
+# SPDX-License-Identifier: Apache-2.0
 """The read list: every configuration section the export reads (data/sections.json)."""
 
 from __future__ import annotations
@@ -11,6 +13,8 @@ from typing import Any
 
 @dataclass(frozen=True)
 class ItemLevel:
+    """One item parameter of a path, such as {number} of an SSID, and the list its ids come from."""
+
     param: str
     list: str
     field: str | None
@@ -21,6 +25,8 @@ class ItemLevel:
 
 @dataclass(frozen=True)
 class Section:
+    """One configuration section: the GET that reads it, where it applies and what in it is secret."""
+
     operationId: str
     path: str
     scope: str
@@ -42,14 +48,18 @@ class Section:
 
 @dataclass(frozen=True)
 class ReadList:
+    """Every section the export reads, and the version of the API specification they come from."""
+
     source: dict[str, Any]
     sections: tuple[Section, ...]
 
     def by_scope(self, scope: str) -> list[Section]:
+        """Return the sections read once per organization, network or device."""
         return [s for s in self.sections if s.scope == scope]
 
 
 def parse(data: dict[str, Any]) -> ReadList:
+    """Build the read list from the parsed contents of data/sections.json."""
     sections = []
     for s in data["sections"]:
         levels = tuple(ItemLevel(param=i["param"], list=i["list"], field=i.get("field"),
@@ -66,5 +76,6 @@ def parse(data: dict[str, Any]) -> ReadList:
 
 
 def load() -> ReadList:
+    """Load the read list shipped with the package."""
     text = resources.files("dejavault_export").joinpath("data/sections.json").read_text(encoding="utf-8")
     return parse(json.loads(text))

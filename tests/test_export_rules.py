@@ -1,3 +1,5 @@
+# Copyright 2026 Tessaro Systems LLC
+# SPDX-License-Identifier: Apache-2.0
 """The 400 messages measured on a lab organization, and how each is classified."""
 
 import pytest

@@ -1,3 +1,5 @@
+# Copyright 2026 Tessaro Systems LLC
+# SPDX-License-Identifier: Apache-2.0
 """The only code in this tool that talks to the Meraki Dashboard API.
 
 Every request goes through ReadOnlyClient._send, which refuses any method other than GET before
@@ -13,11 +15,14 @@ import re
 import ssl
 import time
 import urllib.request
-from collections.abc import Callable, Mapping
-from typing import Any
+from http import HTTPStatus
+from typing import TYPE_CHECKING, Any, final
 from urllib.parse import parse_qsl, urljoin, urlsplit
 
 import httpx
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Mapping
 
 USER_AGENT = "DejaVaultExport/1.0 TessaroSystems"
 DEFAULT_BASE_URL = "https://api.meraki.com/api/v1"
@@ -26,6 +31,10 @@ MAX_RETRIES = 6
 MAX_RETRY_AFTER = 60.0
 MAX_PAGES = 10_000
 MAX_REDIRECTS = 5
+# Tries after a network error or a server error (500, 502, 503, 504), waiting 1, 2 and 4 seconds.
+TRANSIENT_RETRIES = 3
+REDIRECTS = frozenset({301, 302, 303, 307, 308})
+SERVER_ERRORS = frozenset({500, 502, 503, 504})
 TIMEOUT = httpx.Timeout(30.0, connect=10.0)
 REDACTED = "<redacted>"
 SENSITIVE_HEADERS = {"authorization", "x-cisco-meraki-api-key", "cookie", "set-cookie", "proxy-authorization"}
@@ -40,14 +49,19 @@ LINK = re.compile(r'<([^>]+)>\s*;\s*rel="?([A-Za-z]+)"?')
 log = logging.getLogger("dejavault_export")
 
 
-class WriteRefused(RuntimeError):
+class WriteRefusedError(RuntimeError):
     """Raised for any attempt to send a method other than GET."""
+
+
+# The name 1.0.0 published, kept so code that imported it keeps working.
+WriteRefused = WriteRefusedError
 
 
 class ApiError(Exception):
     """Meraki answered with an error status, or could not be reached (status None)."""
 
-    def __init__(self, status: int | None, errors: list[str], path: str):
+    def __init__(self, status: int | None, errors: list[str], path: str) -> None:
+        """Keep the status, Meraki's messages and the path, without the key or any header."""
         self.status = status
         self.errors = errors
         self.path = path
@@ -57,11 +71,12 @@ class ApiError(Exception):
 
 
 def redact_headers(headers: Mapping[str, str]) -> dict[str, str]:
-    """A copy of the headers that is safe to print: credentials are replaced."""
+    """Return a copy of the headers that is safe to print, with credentials replaced."""
     return {k: (REDACTED if k.lower() in SENSITIVE_HEADERS else v) for k, v in headers.items()}
 
 
 def _meraki_domain(host: str) -> str | None:
+    """Return the Meraki API domain a host is on, if any."""
     host = host.lower().rstrip(".")
     for domain in MERAKI_API_DOMAINS:
         if host == domain or host.endswith("." + domain):
@@ -70,7 +85,7 @@ def _meraki_domain(host: str) -> str | None:
 
 
 def _same_page(a: str, b: str) -> bool:
-    """Whether two URLs name the same page: the same host, path and query, in any order or encoding."""
+    """Tell whether two URLs name the same page: the same host, path and query, in any order or encoding."""
     pa, pb = urlsplit(a), urlsplit(b)
     where_a = (pa.scheme, (pa.hostname or "").lower(), pa.port, pa.path)
     where_b = (pb.scheme, (pb.hostname or "").lower(), pb.port, pb.path)
@@ -79,7 +94,7 @@ def _same_page(a: str, b: str) -> bool:
 
 
 def proxy_for(url: str) -> str | None:
-    """The proxy the environment names for this URL (HTTPS_PROXY, ALL_PROXY), unless NO_PROXY exempts it."""
+    """Return the proxy the environment names for this URL (HTTPS_PROXY, ALL_PROXY), unless NO_PROXY exempts it."""
     host = urlsplit(url).hostname or ""
     proxies = urllib.request.getproxies_environment()
     if not proxies or urllib.request.proxy_bypass_environment(host, proxies):
@@ -88,7 +103,7 @@ def proxy_for(url: str) -> str | None:
 
 
 def _ssl_context() -> ssl.SSLContext | bool:
-    """Certificate checks always stay on; SSL_CERT_FILE or SSL_CERT_DIR add a company CA, as behind a proxy."""
+    """Return the TLS settings: checks always on, plus SSL_CERT_FILE or SSL_CERT_DIR for a company CA."""
     cafile, capath = os.environ.get("SSL_CERT_FILE"), os.environ.get("SSL_CERT_DIR")
     if cafile or capath:
         return ssl.create_default_context(cafile=cafile or None, capath=capath or None)
@@ -98,15 +113,19 @@ def _ssl_context() -> ssl.SSLContext | bool:
 class GetOnlyTransport(httpx.BaseTransport):
     """Wraps a transport and refuses every request that is not a GET."""
 
-    def __init__(self, inner: httpx.BaseTransport):
+    def __init__(self, inner: httpx.BaseTransport) -> None:
+        """Wrap `inner`."""
         self._inner = inner
 
     def handle_request(self, request: httpx.Request) -> httpx.Response:
+        """Pass a GET on to the wrapped transport; refuse anything else."""
         if request.method != "GET":
-            raise WriteRefused(f"refused to send {request.method}: this tool only reads")
+            msg = f"refused to send {request.method}: this tool only reads"
+            raise WriteRefusedError(msg)
         return self._inner.handle_request(request)
 
     def close(self) -> None:
+        """Close the wrapped transport."""
         self._inner.close()
 
 
@@ -114,13 +133,15 @@ class RateLimiter:
     """Spaces request starts so no more than `per_second` begin in any second."""
 
     def __init__(self, per_second: float = MAX_PER_SECOND, clock: Callable[[], float] = time.monotonic,
-                 sleep: Callable[[float], None] = time.sleep):
+                 sleep: Callable[[float], None] = time.sleep) -> None:
+        """Allow `per_second` request starts a second, measured by `clock`."""
         self.interval = 1.0 / per_second
         self._clock = clock
         self._sleep = sleep
         self._next = 0.0
 
     def wait(self) -> None:
+        """Sleep until the next request may start."""
         now = self._clock()
         if now < self._next:
             self._sleep(self._next - now)
@@ -129,6 +150,7 @@ class RateLimiter:
 
 
 def _retry_after(response: httpx.Response) -> float:
+    """Return the wait Meraki asks for in Retry-After, within 0 and MAX_RETRY_AFTER seconds."""
     try:
         value = float(response.headers.get("Retry-After", "1"))
     except ValueError:
@@ -136,7 +158,22 @@ def _retry_after(response: httpx.Response) -> float:
     return min(max(value, 0.0), MAX_RETRY_AFTER)
 
 
+def _backoff(attempt: int) -> float:
+    """Return the wait before try `attempt` + 1 after a transient failure: 1, 2, 4, then 8 seconds."""
+    return float(min(2 ** (attempt - 1), 8))
+
+
+def _retry_delay(response: httpx.Response, attempt: int) -> float | None:
+    """Return how long to wait before asking again, or None when the answer is final."""
+    if response.status_code == HTTPStatus.TOO_MANY_REQUESTS and attempt < MAX_RETRIES:
+        return _retry_after(response)
+    if response.status_code in SERVER_ERRORS and attempt < TRANSIENT_RETRIES:
+        return _backoff(attempt + 1)
+    return None
+
+
 def _errors_of(response: httpx.Response) -> list[str]:
+    """Return the messages in a Meraki error answer ({"errors": [...]})."""
     try:
         body = response.json()
     except ValueError:
@@ -147,6 +184,7 @@ def _errors_of(response: httpx.Response) -> list[str]:
 
 
 def _next_link(response: httpx.Response, rel: str = "next") -> str | None:
+    """Return the URL of a Link header relation, such as the next page."""
     for header in response.headers.get_list("link"):
         for m in LINK.finditer(header):
             if m.group(2).lower() == rel:
@@ -154,17 +192,21 @@ def _next_link(response: httpx.Response, rel: str = "next") -> str | None:
     return None
 
 
+@final
 class ReadOnlyClient:
     """A Meraki Dashboard API reader. It can send GET requests and nothing else."""
 
     def __init__(self, api_key: str, base_url: str = DEFAULT_BASE_URL, *, transport: httpx.BaseTransport | None = None,
-                 limiter: RateLimiter | None = None, sleep: Callable[[float], None] = time.sleep):
+                 limiter: RateLimiter | None = None, sleep: Callable[[float], None] = time.sleep) -> None:
+        """Set up a reader for `base_url`; `transport`, `limiter` and `sleep` are for tests."""
         if not api_key:
-            raise ValueError("an API key is required")
+            msg = "an API key is required"
+            raise ValueError(msg)
         base_url = base_url.rstrip("/")
         parts = urlsplit(base_url)
         if parts.scheme != "https" or not parts.hostname:
-            raise ValueError("the base URL must start with https://")
+            msg = "the base URL must start with https://"
+            raise ValueError(msg)
         self.base_url = base_url
         self._base_host = parts.hostname.lower()
         self._base_port = parts.port
@@ -186,17 +228,23 @@ class ReadOnlyClient:
         )
 
     def close(self) -> None:
+        """Close the connection pool."""
         self._http.close()
 
     def __enter__(self) -> ReadOnlyClient:
+        """Use the client in a with block, which closes it at the end."""
         return self
 
     def __exit__(self, *exc: object) -> None:
+        """Close the client."""
         self.close()
 
     def _allowed(self, url: str) -> bool:
-        """Where the key may go: HTTPS to the base URL's exact host, or, when the base URL is on one of
-        Meraki's API domains, to a host under that same domain."""
+        """Tell whether the key may go to a URL.
+
+        It may go over HTTPS to the base URL's exact host, or, when the base URL is on one of Meraki's
+        API domains, to a host under that same domain.
+        """
         parts = urlsplit(url)
         host = (parts.hostname or "").lower().rstrip(".")
         if parts.scheme != "https" or not host:
@@ -206,63 +254,76 @@ class ReadOnlyClient:
         return self._domain is not None and parts.port is None and _meraki_domain(host) == self._domain
 
     def _send(self, method: str, url: str, params: Mapping[str, Any] | None = None) -> httpx.Response:
-        """The single request function. It sends GET and refuses everything else."""
+        """Send one request: the single request function, which sends GET and refuses everything else.
+
+        It follows redirects within the allowed hosts, waits out 429 answers as Retry-After asks, and
+        tries again after network and server errors, a bounded number of times.
+        """
         if method != "GET":
-            raise WriteRefused(f"refused to send {method}: this tool only reads")
+            msg = f"refused to send {method}: this tool only reads"
+            raise WriteRefusedError(msg)
         if not self._allowed(url):
             raise ApiError(None, [f"refused to send the key to {urlsplit(url).hostname}"], url)
-        attempt = 0
-        redirects = 0
+        attempt = redirects = 0
         while True:
-            self.limiter.wait()
-            self.calls += 1
-            started = time.monotonic()
-            try:
-                response = self._http.request("GET", url, params=params)
-            except WriteRefused:
-                raise
-            except httpx.HTTPError as e:
-                log.debug("GET %s failed: %s", url, type(e).__name__)
+            response, error = self._attempt(url, params)
+            if response is None:
                 attempt += 1
-                if attempt > 3:
-                    raise ApiError(None, [f"{type(e).__name__} after {attempt} tries"], url) from None
-                self._sleep(min(2 ** (attempt - 1), 8))
+                if attempt > TRANSIENT_RETRIES:
+                    raise ApiError(None, [f"{error} after {attempt} tries"], url)
+                self._sleep(_backoff(attempt))
                 continue
-            if log.isEnabledFor(logging.DEBUG):
-                log.debug("GET %s -> %s in %.0f ms, request headers %s", response.request.url, response.status_code,
-                          (time.monotonic() - started) * 1000, redact_headers(response.request.headers))
-            status = response.status_code
-            if status in (301, 302, 303, 307, 308) and "location" in response.headers:
+            if response.status_code in REDIRECTS and "location" in response.headers:
                 redirects += 1
-                target = urljoin(str(response.request.url), response.headers["location"])
-                if redirects > MAX_REDIRECTS or not self._allowed(target):
-                    raise ApiError(status, [f"refused to follow a redirect to {urlsplit(target).hostname}"], url)
-                url, params = target, None
+                url, params = self._redirect_target(response, redirects, url), None
                 continue
-            if status == 429 and attempt < MAX_RETRIES:
-                attempt += 1
-                self._sleep(_retry_after(response))
-                continue
-            if status in (500, 502, 503, 504) and attempt < 3:
-                attempt += 1
-                self._sleep(min(2 ** (attempt - 1), 8))
-                continue
-            return response
+            delay = _retry_delay(response, attempt)
+            if delay is None:
+                return response
+            attempt += 1
+            self._sleep(delay)
+
+    def _attempt(self, url: str, params: Mapping[str, Any] | None) -> tuple[httpx.Response | None, str]:
+        """Send one GET within the rate limit; a network error comes back as its name instead."""
+        self.limiter.wait()
+        self.calls += 1
+        started = time.monotonic()
+        try:
+            response = self._http.request("GET", url, params=params)
+        except WriteRefusedError:
+            raise
+        except httpx.HTTPError as e:
+            log.debug("GET %s failed: %s", url, type(e).__name__)
+            return None, type(e).__name__
+        if log.isEnabledFor(logging.DEBUG):
+            log.debug("GET %s -> %s in %.0f ms, request headers %s", response.request.url, response.status_code,
+                      (time.monotonic() - started) * 1000, redact_headers(response.request.headers))
+        return response, ""
+
+    def _redirect_target(self, response: httpx.Response, redirects: int, url: str) -> str:
+        """Return where a redirect points, if the key may follow it there."""
+        target = urljoin(str(response.request.url), response.headers["location"])
+        if redirects > MAX_REDIRECTS or not self._allowed(target):
+            raise ApiError(response.status_code, [f"refused to follow a redirect to {urlsplit(target).hostname}"], url)
+        return target
 
     def _url(self, path: str) -> str:
+        """Return the full URL of a path under the base URL."""
         return self.base_url + path
 
     def get(self, path: str, params: Mapping[str, Any] | None = None) -> Any:
-        """One GET of a path under the base URL; the parsed JSON body."""
+        """Read one path under the base URL and return the parsed JSON body."""
         response = self._send("GET", self._url(path), params)
         return self._body(response, path)
 
     def get_all(self, path: str, params: Mapping[str, Any] | None = None, *, follow: str = "next") -> Any:
-        """Every page of a paged read, following the Link header's `follow` relation. Lists are
-        joined, and so are the "items" of answers that wrap their rows in an object. A link to the
-        page just read ends the walk (Meraki points the last page's link at itself on some reads); a
-        link back to an earlier page is a loop and fails the read, so a list is never taken as whole
-        with pages unread."""
+        """Read every page of a paged read, following the Link header's `follow` relation.
+
+        Lists are joined, and so are the "items" of answers that wrap their rows in an object. A link
+        to the page just read ends the walk (Meraki points the last page's link at itself on some
+        reads); a link back to an earlier page is a loop and fails the read, so a list is never taken
+        as whole with pages unread.
+        """
         response = self._send("GET", self._url(path), params)
         result = self._body(response, path)
         visited = [str(response.request.url)]
@@ -278,21 +339,27 @@ class ReadOnlyClient:
             response = self._send("GET", link)
             visited.append(str(response.request.url))
             page = self._body(response, path)
-            if isinstance(result, list) and isinstance(page, list):
-                result.extend(page)
-            elif isinstance(result, dict) and isinstance(page, dict) and isinstance(result.get("items"), list):
-                result["items"].extend(page.get("items") or [])
-            else:
-                raise ApiError(response.status_code, ["a later page did not match the first"], path)
+            _join(result, page, path, response.status_code)
         return result
 
     @staticmethod
     def _body(response: httpx.Response, path: str) -> Any:
-        if response.status_code >= 400:
+        """Return an answer's JSON body, or raise ApiError for an error status or a body that is not JSON."""
+        if response.status_code >= HTTPStatus.BAD_REQUEST:
             raise ApiError(response.status_code, _errors_of(response), path)
-        if response.status_code == 204 or not response.content:
+        if response.status_code == HTTPStatus.NO_CONTENT or not response.content:
             return None
         try:
             return response.json()
         except ValueError:
             raise ApiError(response.status_code, ["the answer was not JSON"], path) from None
+
+
+def _join(result: Any, page: Any, path: str, status: int) -> None:
+    """Add a later page's rows to the first page's, as lists or as the "items" of wrapped answers."""
+    if isinstance(result, list) and isinstance(page, list):
+        result.extend(page)
+    elif isinstance(result, dict) and isinstance(page, dict) and isinstance(result.get("items"), list):
+        result["items"].extend(page.get("items") or [])
+    else:
+        raise ApiError(status, ["a later page did not match the first"], path)

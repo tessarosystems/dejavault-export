@@ -1,3 +1,5 @@
+# Copyright 2026 Tessaro Systems LLC
+# SPDX-License-Identifier: Apache-2.0
 """A fake Meraki Dashboard API for the tests. Every id, serial and key here is made up."""
 
 from __future__ import annotations
@@ -19,7 +21,7 @@ FAKE_COMMUNITY = "fake-community"
 Responder = Callable[[httpx.Request], httpx.Response]
 
 
-def ssid(number: int, name: str, enabled: bool, psk: str | None = None) -> dict[str, Any]:
+def ssid(number: int, name: str, *, enabled: bool, psk: str | None = None) -> dict[str, Any]:
     row: dict[str, Any] = {"number": number, "name": name, "enabled": enabled, "authMode": "psk" if psk else "open"}
     if psk:
         row["psk"] = psk
@@ -49,8 +51,8 @@ class FakeMeraki:
         self.json(f"{o}/snmp", {"v2cEnabled": True, "v2CommunityString": FAKE_COMMUNITY, "v3Enabled": False})
         self.json(f"{o}/admins", [{"id": "1", "name": "Example Admin", "email": "admin@example.com"}])
         self.json("/networks/N_1/wireless/ssids", [
-            ssid(0, "Staff", True, FAKE_PSK),
-            ssid(1, "Unconfigured SSID 2", False),
+            ssid(0, "Staff", enabled=True, psk=FAKE_PSK),
+            ssid(1, "Unconfigured SSID 2", enabled=False),
         ])
         self.json("/networks/N_1/wireless/ssids/0/firewall/l3FirewallRules",
                   {"rules": [{"policy": "allow", "protocol": "any", "destCidr": "Any", "comment": "Default"}]})

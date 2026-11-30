@@ -1,3 +1,5 @@
+# Copyright 2026 Tessaro Systems LLC
+# SPDX-License-Identifier: Apache-2.0
 import logging
 
 import httpx
@@ -71,7 +73,7 @@ def test_get_sends_user_agent_and_bearer_key():
 
 
 def test_base_url_must_be_https():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="https://"):
         ReadOnlyClient(FAKE_KEY, "http://api.meraki.com/api/v1")
 
 
@@ -247,7 +249,7 @@ def test_get_all_can_follow_prev():
 
 # ---- review fixes ----
 
-@pytest.mark.parametrize("base, url, allowed", [
+@pytest.mark.parametrize(("base", "url", "allowed"), [
     ("https://api.meraki.com/api/v1", "https://api.meraki.com/api/v1/x", True),
     ("https://api.meraki.com/api/v1", "https://n42.meraki.com/api/v1/x", True),
     ("https://api.meraki.com/api/v1", "https://evilmeraki.com/x", False),
@@ -343,3 +345,8 @@ def test_proxy_is_handed_to_the_transport_as_an_httpx_proxy(monkeypatch):
     ReadOnlyClient(FAKE_KEY, BASE, sleep=lambda s: None)
     assert isinstance(seen["proxy"], httpx.Proxy)
     assert str(seen["proxy"].url) == "http://proxy.example:3128"
+
+
+def test_write_refused_keeps_its_1_0_0_name():
+    from dejavault_export.client import WriteRefusedError
+    assert WriteRefused is WriteRefusedError

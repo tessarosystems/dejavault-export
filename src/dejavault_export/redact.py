@@ -1,3 +1,5 @@
+# Copyright 2026 Tessaro Systems LLC
+# SPDX-License-Identifier: Apache-2.0
 """Replaces secrets in exported data with "<redacted>".
 
 Two rules apply, and either one is enough to redact a value:
@@ -38,6 +40,7 @@ SECRET_TEXT = re.compile(
 
 
 def is_secret_name(name: str) -> bool:
+    """Tell whether a field name ends in a secret word, ignoring case and underscores ("hasPassword" does not)."""
     if re.match(r"^has[A-Z_]", name):
         return False
     return bool(SECRET_NAME.search(name.replace("_", "")))
@@ -111,7 +114,7 @@ def _by_key(value: Any, parent: str = "") -> Any:
 
 
 def redact(value: Any, secret_paths: list[str] | tuple[str, ...] = ()) -> Any:
-    """A copy of `value` with every secret replaced."""
+    """Return a copy of `value` with every secret replaced."""
     for path in secret_paths:
         segments = _split(path)
         if segments:
@@ -120,7 +123,7 @@ def redact(value: Any, secret_paths: list[str] | tuple[str, ...] = ()) -> Any:
 
 
 def redact_change(entry: Any) -> Any:
-    """A change log entry with secrets in its old and new values replaced.
+    """Return a change log entry with secrets in its old and new values replaced.
 
     Both values are redacted whole when the entry's label names a secret, and a plain text value
     that names a secret ("psk: example") is redacted whole. A value that holds JSON is redacted by

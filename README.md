@@ -41,9 +41,10 @@ which means the key cannot be used to alter your network even if it leaks.
 ## Run
 
 The key is read from the `MERAKI_DASHBOARD_API_KEY` environment variable. If the variable is not set
-and you are at a terminal, the command asks for the key and does not show it as you type. If nothing
-is typed within five minutes, or you press Ctrl+D, the command gives up and exits with code 2, so a
-run with a terminal but nobody at it never waits forever. There is no
+and you are at a terminal, the command asks for the key and does not show it as you type. If you press
+Ctrl+D, the command gives up and exits with code 2. On macOS, Linux and in the container it also gives
+up after five minutes without an answer, so a run with a terminal but nobody at it never waits
+forever; on Windows the prompt waits until you answer or press Ctrl+C. There is no
 option that takes the key on the command line, because command lines end up in shell history and
 process lists. The key is never written to disk and never logged.
 
@@ -102,9 +103,9 @@ made and how long it took.
 ## Run with Docker
 
 If you would rather not install Python, the same command comes as a container image for 64 bit Intel
-and ARM machines. It is on GitHub Container Registry as `ghcr.io/tessarosystems/dejavault-export` and
-on Docker Hub as `tessarosystems/dejavault-export`, tagged with its version (such as `1.0.1`), with
-its major and minor version (such as `1.0`), and as `latest`.
+and ARM machines. It is on GitHub Container Registry as `ghcr.io/tessarosystems/dejavault-export`,
+tagged with its version (such as `1.0.1`), with its major and minor version (such as `1.0`), and as
+`latest`. Each release is also pushed to Docker Hub as `tessarosystems/dejavault-export`.
 
 ```sh
 cd ~/meraki-exports
@@ -213,7 +214,7 @@ company. It keeps a history of every change and can restore settings or a whole 
 | --- | --- |
 | 0 | The export finished, and every section was read, not available, or covered by its list. Listing organizations also returns 0. |
 | 1 | The export finished, but at least one section (or the change log) failed. `manifest.json` names each one. |
-| 2 | A usage problem: a bad option, no API key (none in the environment, and no answer at the prompt within five minutes), an unknown network in `--networks`, or an output folder that cannot be used or written to (a full disk, a missing permission). |
+| 2 | A usage problem: a bad option, no API key (none in the environment, and no answer at the prompt, which gives up after five minutes on macOS, Linux and in the container), an unknown network in `--networks`, or an output folder that cannot be used or written to (a full disk, a missing permission). |
 | 3 | Meraki rejected the API key, or the key cannot read the chosen organization. |
 | 4 | The Meraki API could not be reached, answered in a way the export cannot continue from, or the command hit an unexpected error. It prints one line; add `--verbose` to see the full trace. |
 | 130 | You interrupted the run. The folder is incomplete and has no manifest. |
