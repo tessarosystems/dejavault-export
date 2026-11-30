@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import json
 import os
+import signal
 import stat
 
 import httpx
@@ -298,6 +299,10 @@ def test_a_socks_proxy_without_socks_support_exits_2_with_one_line(env_key, monk
     assert len(err) == 1 and "httpx[socks]" in err[0] and "Traceback" not in err[0]
 
 
+@pytest.mark.skipif(
+    not hasattr(signal, "SIGALRM"),
+    reason="no SIGALRM on Windows, so the prompt has no time limit there (README)",
+)
 def test_hidden_prompt_gives_up_after_its_timeout(monkeypatch, fake, capsys):
     import time
     monkeypatch.delenv(cli.ENV_KEY, raising=False)
