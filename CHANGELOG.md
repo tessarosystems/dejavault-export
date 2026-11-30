@@ -3,8 +3,7 @@
 ## 1.0.1 (2026-11-30)
 
 The command is also published as a container image for linux/amd64 and linux/arm64, on GitHub
-Container Registry as `ghcr.io/tessarosystems/dejavault-export`, and each release is also pushed to
-Docker Hub as `tessarosystems/dejavault-export`. The image runs as a user without root rights, starts in `/out`, and
+Container Registry as `ghcr.io/tessarosystems/dejavault-export`. The image runs as a user without root rights, starts in `/out`, and
 is built from a Python base image pinned by digest, installs its dependencies from `constraints.txt`
 pinned with hashes, and carries provenance and an SBOM. The README
 explains how to run it so the files land in your own folder and belong to your own user. The hidden
