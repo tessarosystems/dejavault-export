@@ -105,7 +105,7 @@ made and how long it took.
 If you would rather not install Python, the same command comes as a container image for 64 bit Intel
 and ARM machines. It is on GitHub Container Registry as `ghcr.io/tessarosystems/dejavault-export`,
 tagged with its version (such as `1.0.1`), with its major and minor version (such as `1.0`), and as
-`latest`.
+`latest`. The same image is on Docker Hub as `tessarosystems/dejavault-export`.
 
 ```sh
 cd ~/meraki-exports
