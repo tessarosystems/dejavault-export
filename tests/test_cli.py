@@ -293,3 +293,31 @@ def test_a_socks_proxy_without_socks_support_exits_2_with_one_line(env_key, monk
     assert cli.main([]) == 2
     err = capsys.readouterr().err.strip().splitlines()
     assert len(err) == 1 and 'httpx[socks]' in err[0] and "Traceback" not in err[0]
+
+
+def test_hidden_prompt_gives_up_after_its_timeout(monkeypatch, fake, capsys):
+    import time
+    monkeypatch.delenv(cli.ENV_KEY, raising=False)
+    monkeypatch.setattr("sys.stdin.isatty", lambda: True)
+    monkeypatch.setattr(cli, "PROMPT_TIMEOUT", 0.2)
+
+    def nobody_types(prompt):
+        time.sleep(5)
+        return FAKE_KEY
+    monkeypatch.setattr("getpass.getpass", nobody_types)
+    started = time.monotonic()
+    code = run(fake, "--org", ORG)
+    assert code == 2 and time.monotonic() - started < 3
+    assert "No key was typed within" in capsys.readouterr().err
+    assert fake.requests == []
+
+
+@pytest.mark.parametrize("error", [EOFError, KeyboardInterrupt])
+def test_hidden_prompt_end_of_input_exits_2(monkeypatch, fake, error):
+    monkeypatch.delenv(cli.ENV_KEY, raising=False)
+    monkeypatch.setattr("sys.stdin.isatty", lambda: True)
+
+    def eof(prompt):
+        raise error
+    monkeypatch.setattr("getpass.getpass", eof)
+    assert run(fake, "--org", ORG) == 2

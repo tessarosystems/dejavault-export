@@ -9,6 +9,7 @@ import argparse
 import getpass
 import logging
 import os
+import signal
 import sys
 import traceback
 from datetime import datetime, timezone
@@ -20,10 +21,18 @@ from .export import FAILED, Exporter, ExportError, safe_name
 from .sections import load
 
 ENV_KEY = "MERAKI_DASHBOARD_API_KEY"
+# How long the hidden prompt waits for the key before giving up (exit code 2), so a run with a
+# terminal but nobody at it, such as `docker run -it` under a scheduler, never hangs.
+PROMPT_TIMEOUT = 300.0
+
+
+class PromptTimeout(Exception):
+    """Nobody typed the key in time."""
 
 EPILOG = """\
 The API key is read from the MERAKI_DASHBOARD_API_KEY environment variable. If it is not set and
-this is an interactive terminal, you are asked for it without it showing on screen. The key is
+this is an interactive terminal, you are asked for it without it showing on screen; the prompt
+gives up after 5 minutes, or on Ctrl+D, and the command exits with code 2. The key is
 never accepted as an option, never written to disk and never logged.
 
 HTTPS_PROXY (or ALL_PROXY) and NO_PROXY are honored; a SOCKS proxy needs
@@ -77,15 +86,34 @@ def parser() -> argparse.ArgumentParser:
     return p
 
 
+def _prompt(timeout: float) -> str | None:
+    """The hidden prompt. It returns None on end of input (Ctrl+D), Ctrl+C, or after `timeout`
+    seconds without an answer (on systems with SIGALRM, which Windows lacks)."""
+    timed = hasattr(signal, "setitimer") and timeout > 0
+    if timed:
+        def expired(signum, frame):
+            raise PromptTimeout
+        previous = signal.signal(signal.SIGALRM, expired)
+        signal.setitimer(signal.ITIMER_REAL, timeout)
+    try:
+        return getpass.getpass("Meraki Dashboard API key (input hidden): ").strip() or None
+    except PromptTimeout:
+        print(f"\nNo key was typed within {int(timeout)} seconds.", file=sys.stderr)
+        return None
+    except (EOFError, KeyboardInterrupt):
+        return None
+    finally:
+        if timed:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, previous)
+
+
 def read_key() -> str | None:
     key = os.environ.get(ENV_KEY, "").strip()
     if key:
         return key
     if sys.stdin.isatty():
-        try:
-            return getpass.getpass("Meraki Dashboard API key (input hidden): ").strip() or None
-        except (EOFError, KeyboardInterrupt):
-            return None
+        return _prompt(PROMPT_TIMEOUT)
     return None
 
 

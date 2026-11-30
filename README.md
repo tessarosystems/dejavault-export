@@ -41,7 +41,9 @@ which means the key cannot be used to alter your network even if it leaks.
 ## Run
 
 The key is read from the `MERAKI_DASHBOARD_API_KEY` environment variable. If the variable is not set
-and you are at a terminal, the command asks for the key and does not show it as you type. There is no
+and you are at a terminal, the command asks for the key and does not show it as you type. If nothing
+is typed within five minutes, or you press Ctrl+D, the command gives up and exits with code 2, so a
+run with a terminal but nobody at it never waits forever. There is no
 option that takes the key on the command line, because command lines end up in shell history and
 process lists. The key is never written to disk and never logged.
 
@@ -96,6 +98,36 @@ command waits for the time Meraki gives in `Retry-After` and tries again, up to 
 has a timeout. An organization with nine networks, one template and eight devices took about three
 minutes and 881 calls in our test, and the summary at the end of each run tells you how many calls it
 made and how long it took.
+
+## Run with Docker
+
+If you would rather not install Python, the same command comes as a container image for 64 bit Intel
+and ARM machines. It is on GitHub Container Registry as `ghcr.io/tessarosystems/dejavault-export` and
+on Docker Hub as `tessarosystems/dejavault-export`, tagged with its version (such as `1.0.1`), with
+its major and minor version (such as `1.0`), and as `latest`.
+
+```sh
+cd ~/meraki-exports
+docker run --rm -it -e MERAKI_DASHBOARD_API_KEY --user "$(id -u):$(id -g)" -v "$PWD:/out" \
+  ghcr.io/tessarosystems/dejavault-export --org 123456
+```
+
+The container starts in its `/out` folder, so `-v "$PWD:/out"` puts the export into the folder you
+ran the command from. Writing `-e MERAKI_DASHBOARD_API_KEY` without a value passes the variable from
+your shell, so the key never appears on the command line. If the variable is not set, `-it` gives the
+container a terminal, and the command asks for the key without showing it as you type. Leave out
+`-it` when nobody is there to type, such as in a scheduled job, and set the variable instead; without
+a terminal the command exits with code 2 straight away when the variable is missing.
+
+The export's files are readable only by the user who writes them, so `--user "$(id -u):$(id -g)"`
+runs the command as your own user and the files are yours. Without it, the command runs as the image's
+own user (uid 10001), and on Linux you could not read the files, or the container could not write into
+your folder at all. In PowerShell on Windows, use `-v "${PWD}:/out"` and leave out `--user`, because
+Docker Desktop gives the files in a mounted Windows folder to your own user.
+
+Every option described above works the same way in the container. A folder given to `--out` must be
+inside `/out`, such as `--out /out/meraki-config`, or it stays inside the container and is lost when it
+exits. To use a proxy, pass its variable too, for example `-e HTTPS_PROXY`.
 
 ## What you get
 
@@ -181,7 +213,7 @@ company. It keeps a history of every change and can restore settings or a whole 
 | --- | --- |
 | 0 | The export finished, and every section was read, not available, or covered by its list. Listing organizations also returns 0. |
 | 1 | The export finished, but at least one section (or the change log) failed. `manifest.json` names each one. |
-| 2 | A usage problem: a bad option, no API key, an unknown network in `--networks`, or an output folder that cannot be used or written to (a full disk, a missing permission). |
+| 2 | A usage problem: a bad option, no API key (none in the environment, and no answer at the prompt within five minutes), an unknown network in `--networks`, or an output folder that cannot be used or written to (a full disk, a missing permission). |
 | 3 | Meraki rejected the API key, or the key cannot read the chosen organization. |
 | 4 | The Meraki API could not be reached, answered in a way the export cannot continue from, or the command hit an unexpected error. It prints one line; add `--verbose` to see the full trace. |
 | 130 | You interrupted the run. The folder is incomplete and has no manifest. |

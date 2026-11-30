@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1 (unreleased)
+
+The command is also published as a container image for linux/amd64 and linux/arm64, on GitHub
+Container Registry as `ghcr.io/tessarosystems/dejavault-export` and on Docker Hub as
+`tessarosystems/dejavault-export`. The image runs as a user without root rights, starts in `/out`, and
+is built from a Python base image pinned by digest, with provenance and an SBOM attached. The README
+explains how to run it so the files land in your own folder and belong to your own user. The hidden
+key prompt now gives up after five minutes without an answer and exits with code 2, so a run with a
+terminal but nobody at it never hangs.
+
 ## 1.0.0 (2026-11-29)
 
 The first version. It exports 253 configuration sections of a Cisco Meraki organization, its networks,
