@@ -7,7 +7,7 @@ DejaVault Export is a free, open source command that saves the configuration of 
 organization to a folder of JSON files. It talks to the Meraki Dashboard API with your API key and
 sends only GET requests, so it reads your configuration and never changes anything in your dashboard.
 
-It reads 253 configuration sections across organization settings, networks, configuration templates
+It reads 256 configuration sections across organization settings, networks, configuration templates
 and devices, which is the same list of settings the DejaVault backup service reads. It
 also saves the organization's change log for the last 365 days, which is as far back as Meraki keeps it.
 The files are written with sorted keys and stable names, so if you keep the folder in git, the diff
@@ -104,7 +104,7 @@ made and how long it took.
 
 If you would rather not install Python, the same command comes as a container image for 64 bit Intel
 and ARM machines. It is on GitHub Container Registry as `ghcr.io/tessarosystems/dejavault-export`,
-tagged with its version (such as `1.0.1`), with its major and minor version (such as `1.0`), and as
+tagged with its version (such as `1.1.0`), with its major and minor version (such as `1.1`), and as
 `latest`. The same image is on Docker Hub as `tessarosystems/dejavault-export`.
 
 ```sh
@@ -242,7 +242,8 @@ The tests use a fake Meraki API and make no network calls. The read list in
 `src/dejavault_export/data/sections.json` comes from Tessaro Systems' own analysis of Cisco's OpenAPI
 specification. A test checks every operation and path in it against the GET operations of Cisco's MIT
 licensed Meraki Python library, release 4.7.0, which `scripts/extract_sdk_operations.py` extracted into
-`tests/fixtures`. See NOTICE and CONTRIBUTING.md.
+`tests/fixtures`. Two reads are newer than that release, so the test takes their paths from the
+specification. See NOTICE and CONTRIBUTING.md.
 
 ## Security
 

@@ -15,7 +15,7 @@ COPY src ./src
 RUN pip wheel --no-deps --wheel-dir /wheels .
 
 FROM ${PYTHON_IMAGE}
-ARG VERSION=1.0.1
+ARG VERSION=1.1.0
 LABEL org.opencontainers.image.title="DejaVault Export" \
       org.opencontainers.image.description="Read only configuration export for Cisco Meraki" \
       org.opencontainers.image.source="https://github.com/tessarosystems/dejavault-export" \

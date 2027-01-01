@@ -112,7 +112,7 @@ def test_version_is_the_same_everywhere():
     project = re.search(r'^version = "([^"]+)"', text("pyproject.toml"), re.MULTILINE).group(1)
     docker = re.search(r"^ARG VERSION=(\S+)$", text("Dockerfile"), re.MULTILINE).group(1)
     newest = re.search(r"^## (\S+) \(", text("CHANGELOG.md"), re.MULTILINE).group(1)
-    assert __version__ == project == docker == newest == "1.0.1"
+    assert __version__ == project == docker == newest == "1.1.0"
 
 
 def test_image_installs_hashed_dependencies_from_a_bind_mount():

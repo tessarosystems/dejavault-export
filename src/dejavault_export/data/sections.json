@@ -1,6 +1,6 @@
 {
  "counts": {
-  "sections": 253,
+  "sections": 256,
   "withSecrets": 37
  },
  "format": 1,
@@ -2560,6 +2560,16 @@
   },
   {
    "items": [],
+   "operationId": "getOrganizationApplianceSecurityHttpsInspectionByNetwork",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/appliance/security/httpsInspection/byNetwork",
+   "perPageMax": 1000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
    "operationId": "getOrganizationApplianceSecurityIntrusion",
    "paginated": false,
    "path": "/organizations/{organizationId}/appliance/security/intrusion",
@@ -2614,6 +2624,16 @@
    "paginated": true,
    "path": "/organizations/{organizationId}/appliance/uplinks/nat/byNetwork",
    "perPageMax": 100000,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationApplianceVpnSiteToSiteHubsVrfs",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/appliance/vpn/siteToSite/hubs/vrfs",
+   "perPageMax": 500,
    "productTypes": null,
    "scope": "organization",
    "secretPaths": []
@@ -2791,6 +2811,16 @@
    "secretPaths": [
     "apiKey"
    ]
+  },
+  {
+   "items": [],
+   "operationId": "getOrganizationCertificatesAuthorities",
+   "paginated": true,
+   "path": "/organizations/{organizationId}/certificates/authorities",
+   "perPageMax": 100,
+   "productTypes": null,
+   "scope": "organization",
+   "secretPaths": []
   },
   {
    "coveredBy": "getOrganizationConfigTemplates",
@@ -3468,10 +3498,10 @@
   }
  ],
  "source": {
-  "commit": "c88b7cf5b904179e4dd2db1eafb6aa5f47ed2ab4",
+  "commit": "fb8015cc0f90d2c687af9ff0a7b2d13a672a4db6",
   "file": "openapi/spec3.json",
   "repo": "github.com/meraki/openapi",
-  "sha256": "a63e6b8e6f54b6ec3238878205f0c6241245c3ff43a8c2a676f12b428cd76e3d",
-  "version": "1.75.0"
+  "sha256": "527eca6c8e9de5a1c0d99107ef83f69d0187e257b0bbfb9da434f4a4c8c09004",
+  "version": "1.77.0"
  }
 }

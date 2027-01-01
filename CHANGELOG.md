@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 (2027-01-01)
+
+The read list now follows version 1.77.0 of the Meraki Dashboard API specification and holds 256
+sections. The three new ones are HTTPS inspection on the security appliances, the VRF mappings of site to site VPN hubs,
+and the organization's certificate authorities. An organization without one of these features is
+marked not available for it in the manifest, as with every other section.
+
 ## 1.0.1 (2026-11-30)
 
 The command is also published as a container image for linux/amd64 and linux/arm64, on GitHub

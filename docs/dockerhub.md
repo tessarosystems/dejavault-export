@@ -6,7 +6,7 @@ DejaVault Export is a free, open source command that saves the configuration of 
 organization to a folder of JSON files. It talks to the Meraki Dashboard API with your API key and
 sends only GET requests, so it reads your configuration and never changes anything in your dashboard.
 
-It reads 253 configuration sections across organization settings, networks, configuration templates
+It reads 256 configuration sections across organization settings, networks, configuration templates
 and devices, and it saves the organization's change log for the last 365 days. Every file is written
 with sorted keys, so if you keep the folder in git, the diff between two runs shows what changed.
 Secrets such as wireless passwords, RADIUS secrets and SNMP communities are replaced with
@@ -37,7 +37,7 @@ means you could not read the files. In PowerShell on Windows, use `-v "${PWD}:/o
 
 ## Tags
 
-Each release is tagged with its version (such as `1.0.1`), its major and minor version (such as `1.0`)
+Each release is tagged with its version (such as `1.1.0`), its major and minor version (such as `1.1`)
 and `latest`. The image is built for linux/amd64 and linux/arm64 from a Python base image pinned by
 digest, runs as a user without root rights, and carries provenance and an SBOM. The same image is on
 GitHub Container Registry as `ghcr.io/tessarosystems/dejavault-export`.

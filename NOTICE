@@ -11,9 +11,9 @@ the Meraki Dashboard API:
 
   repository  https://github.com/meraki/openapi
   file        openapi/spec3.json
-  commit      c88b7cf5b904179e4dd2db1eafb6aa5f47ed2ab4
-  version     1.75.0
-  sha256      a63e6b8e6f54b6ec3238878205f0c6241245c3ff43a8c2a676f12b428cd76e3d
+  commit      fb8015cc0f90d2c687af9ff0a7b2d13a672a4db6
+  version     1.77.0
+  sha256      527eca6c8e9de5a1c0d99107ef83f69d0187e257b0bbfb9da434f4a4c8c09004
 
 The list holds only operation names, URL paths, scopes, product types, paging limits and the names
 of response fields that carry secrets. It reproduces no descriptions, schemas, examples or other

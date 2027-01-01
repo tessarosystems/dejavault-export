@@ -2,4 +2,4 @@
 # SPDX-License-Identifier: Apache-2.0
 """DejaVault Export: read only configuration export for Cisco Meraki."""
 
-__version__ = "1.0.1"
+__version__ = "1.1.0"

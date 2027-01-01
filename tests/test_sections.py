@@ -11,11 +11,11 @@ ROOT = Path(__file__).resolve().parent.parent
 WIRING = {"getDeviceSwitchPortsStatuses", "getNetworkTopologyLinkLayer", "getOrganizationUplinksStatuses"}
 
 
-def test_read_list_has_253_sections_and_37_with_secrets():
+def test_read_list_has_256_sections_and_37_with_secrets():
     rl = load()
-    assert len(rl.sections) == 253
+    assert len(rl.sections) == 256
     assert sum(1 for s in rl.sections if s.secretPaths) == 37
-    assert len({s.operationId for s in rl.sections}) == 253
+    assert len({s.operationId for s in rl.sections}) == 256
     assert not WIRING & {s.operationId for s in rl.sections}
     assert rl.source["repo"] == "github.com/meraki/openapi"
 
@@ -63,8 +63,20 @@ def test_fixture_is_the_pinned_mit_licensed_sdk_release():
     assert len(SDK["operations"]) > 500
 
 
+# Published in Dashboard API 1.76.0 and 1.77.0, after that library release. The paths are the specification's own, at the
+# commit NOTICE names.
+NEWER_THAN_SDK = {
+    "getOrganizationApplianceVpnSiteToSiteHubsVrfs": "/organizations/{organizationId}/appliance/vpn/siteToSite/hubs/vrfs",
+    "getOrganizationCertificatesAuthorities": "/organizations/{organizationId}/certificates/authorities",
+}
+
+
+def test_newer_operations_are_not_in_the_sdk_yet():
+    assert not NEWER_THAN_SDK.keys() & SDK["operations"].keys(), "drop them from NEWER_THAN_SDK"
+
+
 def test_every_operation_and_path_exists_in_cisco_sdk_release():
-    ops = SDK["operations"]
+    ops = SDK["operations"] | NEWER_THAN_SDK
     for s in load().sections:
         assert s.operationId in ops, f"{s.operationId} is not a GET in meraki 4.7.0"
         assert ops[s.operationId] == s.path, f"{s.operationId}: {s.path} != {ops[s.operationId]}"

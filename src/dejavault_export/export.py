@@ -61,10 +61,11 @@ EXIT_USAGE, EXIT_AUTH, EXIT_API = 2, 3, 4
 # 2026-11-29, for example "This endpoint only supports MS networks", "VLANs are not enabled for this
 # network", "No appliance linked to this network", "Missing SSE configuration on Meraki Dashboard",
 # "Event not found or network not authorized" (no staged firmware event) and "Network must have BLE
-# advertising enabled in unique mode". Any other 400 is a failed read.
+# advertising enabled in unique mode"; on 2027-01-01 also "HTTPS inspection is unavailable for this
+# organization.". Any other 400 is a failed read.
 NOT_APPLICABLE = re.compile(
     r"not supported|unsupported|does not support|doesn't support|not enabled|is disabled|are disabled|"
-    r"not applicable|not available|only supports?|only available|only applicable|must be enabled|"
+    r"not applicable|not available|unavailable for this|only supports?|only available|only applicable|must be enabled|"
     r"requires? .*(licen[sc]e|enabled|firmware|appliance|network)|"
     r"must have .* enabled|not configured|missing .*configuration|does not have|doesn't have|is not a |"
     r"not part of|no \w+ linked|not linked|event not found",

@@ -17,6 +17,7 @@ MEASURED_NOT_APPLICABLE = [
     "This device does not support SIM configurations.",
     "VLANs are not enabled for this network",
     "Single LAN settings are only available for networks with VLANs disabled",
+    "HTTPS inspection is unavailable for this organization.",
     "Storm control is not supported on this network.",
     "This endpoint only supports MS and MR networks",
     "This endpoint is not supported for switches in switch stack",
